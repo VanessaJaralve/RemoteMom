@@ -725,6 +725,48 @@ footer p {
 .support-email {
   overflow-wrap:anywhere;
 }
+.guides {
+  background:#fbf7f0;
+  border-bottom:1px solid #173d3220;
+}
+.guides-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+.guide-card {
+  display:flex;
+  flex-direction:column;
+}
+.guide-actions {
+  margin-top:auto;
+  padding-top:12px;
+}
+.guide-actions .button {
+  width:100%;
+  margin-top:0;
+}
+.guides-shop {
+  margin-top:34px;
+  padding:24px 28px;
+  background:#fffdf8;
+  border:1px solid #173d3225;
+  border-radius:5px;
+  text-align:center;
+}
+.guides-shop-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:44px;
+  font:18px/1.3 Josefin;
+  text-underline-offset:4px;
+}
+.guides-shop .small {
+  max-width:660px;
+  margin:10px auto 0;
+}
 @media(max-width:760px) {
   .form-section {
     grid-template-columns:1fr;
@@ -735,5 +777,12 @@ footer p {
   }
   .form-intro h2 {
     max-width:none;
+  }
+  .guides-grid {
+    grid-template-columns:1fr;
+    gap:24px;
+  }
+  .guides-shop {
+    padding:22px 20px;
   }
 }

@@ -226,4 +226,37 @@ describe('RemoteMom landing page', () => {
     expect(script).toContain("formData.get('currentStage')");
     expect(script).toContain("window.location.assign('./download/')");
   });
+
+  it('displays optional Etsy Share & Save storefront and eBook links on the Launchpad pages', () => {
+    const launchpadHtml = readFileSync(launchpadHtmlPath, 'utf8');
+    const downloadHtml = readFileSync(launchpadDownloadHtmlPath, 'utf8');
+    const designCss = readFileSync(join(landingDir, 'launchpad', 'design.css'), 'utf8');
+
+    const shopUrl = 'https://remotemomslaunchpad.etsy.com';
+    const book1Url =
+      'https://remotemomslaunchpad.etsy.com/listing/4626640883/the-remote-moms-launchpad-ebook-free';
+    const book2Url =
+      'https://remotemomslaunchpad.etsy.com/listing/4626642343/the-high-value-hybrid-ebook-skills';
+
+    expect(launchpadHtml).toContain('href="#guides"');
+    expect(launchpadHtml).toContain('id="guides"');
+    expect(launchpadHtml).toContain(`href="${shopUrl}"`);
+    expect(launchpadHtml).toContain(`href="${book1Url}"`);
+    expect(launchpadHtml).toContain(`href="${book2Url}"`);
+    expect(launchpadHtml).toContain('The Remote Mom’s Launchpad');
+    expect(launchpadHtml).toContain('The High-Value Hybrid');
+    expect(launchpadHtml).toContain('rel="noopener noreferrer"');
+    expect(launchpadHtml).toContain(
+      'Educational guides do not guarantee employment, income, or flexible hours.'
+    );
+
+    expect(downloadHtml).toContain('id="etsy-guides"');
+    expect(downloadHtml).toContain(`href="${shopUrl}"`);
+    expect(downloadHtml).toContain(`href="${book1Url}"`);
+    expect(downloadHtml).toContain(`href="${book2Url}"`);
+    expect(downloadHtml).toContain('Your Starter Kit stands on its own.');
+
+    expect(designCss).toContain('.guides-grid');
+    expect(designCss).toContain('.guides-shop');
+  });
 });
