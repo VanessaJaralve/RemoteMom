@@ -26,6 +26,12 @@ Keep #13’s **manual Monday, request-only** reviews: November 23 prelaunch; Nov
 
 See the [campaign reconciliation](../../marketing/launchpad-social/holiday-2026-campaign.md#current-campaign-execution--november-20-2026-asiamanila) for detail. **All earlier text below is retained verbatim as dated history.**
 
+## Etsy store live — November 27, 2026 (Asia/Manila)
+
+**`RemoteMomsLaunchpad`** (`https://www.etsy.com/shop/RemoteMomsLaunchpad`, `English` · `Philippines` · `$ USD`) is **live on Etsy**. Shop Manager copy (`Info & Appearance` announcement/buyer messages, `Tagline`, `About your shop`), brand graphics (`Shop Logo`, `Big Shop Banner`, `Order Receipt Banner`), owner portrait, and a digital-shop **Privacy policy** are published. Both digital eBook listings are **Active** (`4626640883` and `4626642343`) with listing graphics (`marketing/etsy/*.png`), both local eBook PDFs (`Book1_MasteringtheMindsetTimeandTech.pdf` and `Book2_HighValueHybrid.pdf`) plus the 10-page *Work Fit & Safety Starter Kit* (`Work_Fit_and_Safety_Starter_Kit.pdf`) attached as a free bonus PDF in each listing, `USD 19.99` base pricing, and an active **25% off Launch Sale** (`LAUNCHSALE25`, Nov 27 – Dec 20, 2026, no minimum order). Prepared social/Pinterest promotion copy (`marketing/etsy/launch-promotion-copy.md`) and three `1000 × 1500` vertical Pinterest pins (`marketing/etsy/pins/*.png`) are tracked in GitHub issues [#51](https://github.com/VanessaJaralve/RemoteMom/issues/51) and [#52](https://github.com/VanessaJaralve/RemoteMom/issues/52) on Project 1. See [Etsy launch handoff](../../marketing/etsy/README.md).
+
+**Launchpad site Etsy links — November 28, 2026 (Asia/Manila):** Added an optional **Guides on Etsy** section (`#guides`), header/footer links, and an FAQ entry on `landing/launchpad/index.html`, plus a matching optional eBooks section (`#etsy-guides`) on `landing/launchpad/download/index.html`, using the enrolled Share & Save links (`https://remotemomslaunchpad.etsy.com` and both active listings `4626640883` and `4626642343`). The free Starter Kit signup form, kit-only permission notice, UTM capture, PDF download, Android beta separation, and app-local data remain unchanged.
+
 ---
 
 > Business workstream for **The Remote Mom's Launchpad**. This plan is separate from RemoteMom app engineering. It tracks the digital education business: positioning, Payhip conversion, lead generation, content, customer experience, and later app coordination.
