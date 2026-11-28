@@ -249,14 +249,52 @@ describe('RemoteMom landing page', () => {
     expect(launchpadHtml).toContain(
       'Educational guides do not guarantee employment, income, or flexible hours.'
     );
+    expect(launchpadHtml).toContain('25% off through December 20, 2026');
 
     expect(downloadHtml).toContain('id="etsy-guides"');
     expect(downloadHtml).toContain(`href="${shopUrl}"`);
     expect(downloadHtml).toContain(`href="${book1Url}"`);
     expect(downloadHtml).toContain(`href="${book2Url}"`);
     expect(downloadHtml).toContain('Your Starter Kit stands on its own.');
+    expect(downloadHtml).toContain('25% off through December 20, 2026');
 
     expect(designCss).toContain('.guides-grid');
     expect(designCss).toContain('.guides-shop');
+    expect(designCss).toContain('.guides-sale-note');
+  });
+
+  it('adds a Launchpad Blog tab with four Brand-Guide articles and scheduled-date support', () => {
+    const launchpadHtml = readFileSync(launchpadHtmlPath, 'utf8');
+    const downloadHtml = readFileSync(launchpadDownloadHtmlPath, 'utf8');
+    const blogHtmlPath = join(landingDir, 'launchpad', 'blog', 'index.html');
+    const blogJsPath = join(landingDir, 'launchpad', 'blog', 'blog.js');
+    const designCss = readFileSync(join(landingDir, 'launchpad', 'design.css'), 'utf8');
+
+    expect(existsSync(blogHtmlPath)).toBe(true);
+    expect(existsSync(blogJsPath)).toBe(true);
+    expect(existsSync(join(landingDir, 'launchpad', 'blog', 'assets', 'blog-w1-header.png'))).toBe(true);
+    expect(existsSync(join(landingDir, 'launchpad', 'blog', 'assets', 'blog-w2-header.png'))).toBe(true);
+    expect(existsSync(join(landingDir, 'launchpad', 'blog', 'assets', 'blog-w3-header.png'))).toBe(true);
+    expect(existsSync(join(landingDir, 'launchpad', 'blog', 'assets', 'blog-w4-header.png'))).toBe(true);
+
+    expect(launchpadHtml).toContain('class="nav-blog" href="blog/"');
+    expect(downloadHtml).toContain('href="../blog/"');
+
+    const blogHtml = readFileSync(blogHtmlPath, 'utf8');
+    const blogJs = readFileSync(blogJsPath, 'utf8');
+
+    expect(blogHtml).toContain('id="remote-vs-flexible"');
+    expect(blogHtml).toContain('id="time-blocking-non-linear-days"');
+    expect(blogHtml).toContain('id="honest-skills-evidence"');
+    expect(blogHtml).toContain('id="work-home-transitions"');
+    expect(blogHtml).toContain('data-blog-filter="work"');
+    expect(blogHtml).toContain('data-blog-filter="life"');
+    expect(blogHtml).toContain('data-publish-date=');
+    expect(blogHtml).toContain('utm_source=launchpad_blog');
+    expect(blogHtml).toContain('Does not guarantee employment, income, or flexible working hours.');
+    expect(blogJs).toContain('Asia/Manila');
+    expect(blogJs).toContain('data-publish-date');
+    expect(designCss).toContain('.blog-hero');
+    expect(designCss).toContain('.nav-blog');
   });
 });
