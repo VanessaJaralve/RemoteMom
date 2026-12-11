@@ -37,6 +37,7 @@ type AddTaskInput = {
   title: string;
   lifeArea: TaskLifeArea;
   dueDate?: string;
+  assignedTo?: string;
 };
 
 type UpdateTaskInput = AddTaskInput;
@@ -51,6 +52,7 @@ type UpdateGroceryItemInput = AddGroceryItemInput;
 
 type AddScheduleItemInput = {
   title: string;
+  childId?: string;
   startTime: string;
   endTime: string;
   recurring: boolean;
@@ -62,6 +64,7 @@ type UpdateScheduleItemInput = AddScheduleItemInput;
 
 type AddMedicineInput = {
   personName: string;
+  childId?: string;
   medicineName: string;
   dosage: string;
   times: string[];
@@ -77,6 +80,9 @@ type AppStateContextValue = {
   medicines: Medicine[];
   medicineDoseLogs: MedicineDoseLog[];
   children: Child[];
+  addChild: (name: string) => Child | null;
+  renameChild: (childId: string, name: string) => void;
+  deleteChild: (childId: string) => void;
   addTask: (input: AddTaskInput) => void;
   updateTask: (taskId: string, input: UpdateTaskInput) => void;
   deleteTask: (taskId: string) => void;
@@ -96,12 +102,29 @@ type AppStateContextValue = {
 
 const AppStateContext = createContext<AppStateContextValue | null>(null);
 
+let idSequence = 0;
+
 function createId(prefix: string) {
-  return `${prefix}-${Date.now()}`;
+  idSequence += 1;
+  return `${prefix}-${Date.now()}-${idSequence}`;
 }
 
-function getChildIdForPersonName(personName: string) {
-  return personName.trim().toLowerCase() === 'child' ? DEFAULT_CHILD_ID : undefined;
+function getChildIdForPersonName(personName: string, children: Child[]) {
+  const normalizedName = personName.trim().toLowerCase();
+
+  if (!normalizedName) {
+    return undefined;
+  }
+
+  const matchedChild = children.find(
+    (child) => child.name.trim().toLowerCase() === normalizedName
+  );
+
+  if (matchedChild) {
+    return matchedChild.id;
+  }
+
+  return normalizedName === 'child' ? DEFAULT_CHILD_ID : undefined;
 }
 
 export function AppStateProvider({ children }: { children: React.ReactNode }) {
@@ -193,12 +216,84 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       medicines,
       medicineDoseLogs,
       children: trackedChildren,
+      addChild: (name) => {
+        const trimmedName = name.trim();
+
+        if (!trimmedName) {
+          return null;
+        }
+
+        const existingChild = trackedChildren.find(
+          (child) => child.name.trim().toLowerCase() === trimmedName.toLowerCase()
+        );
+
+        if (existingChild) {
+          return existingChild;
+        }
+
+        const newChild: Child = {
+          id: createId('child'),
+          name: trimmedName
+        };
+
+        setTrackedChildren((currentChildren) => [...currentChildren, newChild]);
+        return newChild;
+      },
+      renameChild: (childId, name) => {
+        const trimmedName = name.trim();
+
+        if (!trimmedName) {
+          return;
+        }
+
+        setTrackedChildren((currentChildren) =>
+          currentChildren.map((child) =>
+            child.id === childId ? { ...child, name: trimmedName } : child
+          )
+        );
+        setMedicines((currentMedicines) =>
+          currentMedicines.map((medicine) =>
+            medicine.childId === childId
+              ? { ...medicine, personName: trimmedName }
+              : medicine
+          )
+        );
+      },
+      deleteChild: (childId) => {
+        if (trackedChildren.length <= 1) {
+          return;
+        }
+
+        const fallbackChild = trackedChildren.find((child) => child.id !== childId);
+
+        if (!fallbackChild) {
+          return;
+        }
+
+        setTrackedChildren((currentChildren) =>
+          currentChildren.filter((child) => child.id !== childId)
+        );
+        setScheduleItems((currentItems) =>
+          currentItems.map((item) =>
+            item.childId === childId ? { ...item, childId: fallbackChild.id } : item
+          )
+        );
+        setMedicines((currentMedicines) =>
+          currentMedicines.map((medicine) =>
+            medicine.childId === childId
+              ? { ...medicine, childId: fallbackChild.id, personName: fallbackChild.name }
+              : medicine
+          )
+        );
+      },
       addTask: (input) => {
+        const trimmedAssignedTo = input.assignedTo?.trim();
         const task: Task = {
           id: createId('task'),
           title: input.title,
           lifeArea: input.lifeArea,
           dueDate: input.dueDate,
+          ...(trimmedAssignedTo ? { assignedTo: trimmedAssignedTo } : {}),
           reminderEnabled: false,
           isDone: false
         };
@@ -206,6 +301,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         setTasks((currentTasks) => [task, ...currentTasks]);
       },
       updateTask: (taskId, input) => {
+        const trimmedAssignedTo = input.assignedTo?.trim();
         setTasks((currentTasks) =>
           currentTasks.map((task) =>
             task.id === taskId
@@ -213,7 +309,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
                   ...task,
                   title: input.title,
                   lifeArea: input.lifeArea,
-                  dueDate: input.dueDate
+                  dueDate: input.dueDate,
+                  assignedTo: trimmedAssignedTo || undefined
                 }
               : task
           )
@@ -266,11 +363,12 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         );
       },
       addScheduleItem: (input) => {
+        const defaultChildId = trackedChildren[0]?.id ?? DEFAULT_CHILD_ID;
         const scheduleItem: ScheduleItem = {
           id: createId('schedule'),
           title: input.title,
           category: 'kid',
-          childId: DEFAULT_CHILD_ID,
+          childId: input.childId ?? defaultChildId,
           startTime: input.startTime,
           endTime: input.endTime,
           recurring: input.recurring,
@@ -282,13 +380,14 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         setScheduleItems((currentItems) => [...currentItems, scheduleItem]);
       },
       updateScheduleItem: (itemId, input) => {
+        const defaultChildId = trackedChildren[0]?.id ?? DEFAULT_CHILD_ID;
         setScheduleItems((currentItems) =>
           currentItems.map((item) =>
             item.id === itemId
               ? {
                   ...item,
                   title: input.title,
-                  childId: DEFAULT_CHILD_ID,
+                  childId: input.childId ?? item.childId ?? defaultChildId,
                   startTime: input.startTime,
                   endTime: input.endTime,
                   recurring: input.recurring,
@@ -303,11 +402,13 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         setScheduleItems((currentItems) => currentItems.filter((item) => item.id !== itemId));
       },
       addMedicine: (input) => {
+        const resolvedChildId =
+          input.childId ?? getChildIdForPersonName(input.personName, trackedChildren);
         const medicine: Medicine = {
           id: createId('medicine'),
           personName: input.personName,
           medicineName: input.medicineName,
-          childId: getChildIdForPersonName(input.personName),
+          ...(resolvedChildId ? { childId: resolvedChildId } : {}),
           dosage: input.dosage,
           times: input.times,
           refillReminderThreshold: input.refillReminderThreshold,
@@ -319,6 +420,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       },
       updateMedicine: (medicineId, input) => {
         const scheduledTimes = new Set(input.times);
+        const resolvedChildId =
+          input.childId ?? getChildIdForPersonName(input.personName, trackedChildren);
 
         setMedicines((currentMedicines) =>
           currentMedicines.map((medicine) =>
@@ -327,7 +430,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
                   ...medicine,
                   personName: input.personName,
                   medicineName: input.medicineName,
-                  childId: getChildIdForPersonName(input.personName),
+                  childId: resolvedChildId,
                   dosage: input.dosage,
                   times: input.times,
                   refillReminderThreshold: input.refillReminderThreshold

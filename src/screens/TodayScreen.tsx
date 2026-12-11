@@ -1,8 +1,10 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { BrainDumpModal } from '../components/BrainDumpModal';
 import { EmptyState } from '../components/EmptyState';
 import { LIFE_AREA_COLORS, SURFACE_COLORS } from '../constants/colors';
+import type { Child } from '../models/Child';
 import type { GroceryItem } from '../models/GroceryItem';
 import type { Medicine } from '../models/Medicine';
 import type { MedicineDoseLog } from '../models/MedicineDoseLog';
@@ -56,6 +58,7 @@ const LIFE_AREA_TAG_COLORS: Record<TodayLifeArea, string> = {
 const LEGEND_LIFE_AREAS: TodayLifeArea[] = ['work', 'kid', 'household', 'health'];
 
 type TimelineSource = {
+  children: Child[];
   tasks: Task[];
   groceryItems: GroceryItem[];
   scheduleItems: ScheduleItem[];
@@ -75,6 +78,7 @@ function sortTimelineItems(items: TimelineItem[]) {
 
 function buildTimelineItems(
   {
+    children,
     tasks,
     groceryItems,
     scheduleItems,
@@ -85,6 +89,7 @@ function buildTimelineItems(
 ): TimelineItem[] {
   const today = getLocalDateKey(now);
   const currentMinutes = now.getHours() * 60 + now.getMinutes();
+  const childNameById = new Map(children.map((child) => [child.id, child.name]));
   const medicineItems = medicines.flatMap((medicine) =>
     medicine.times.map((time) => {
       const sortMinutes = getSortMinutes(time, 'morning');
@@ -115,21 +120,29 @@ function buildTimelineItems(
     })
   );
 
-  const childScheduleItems = scheduleItems.map((item) => ({
-    id: item.id,
-    lifeArea: 'kid' as const,
-    label: LIFE_AREA_LABELS.kid,
-    priority: 'normal' as const,
-    title: item.title,
-    detail: `${item.startTime} - ${item.endTime}${item.notes ? ` • ${item.notes}` : ''}`,
-    time: item.startTime,
-    sortMinutes: getSortMinutes(item.startTime, 'morning')
-  }));
+  const childScheduleItems = scheduleItems.map((item) => {
+    const childName = item.childId ? childNameById.get(item.childId) : undefined;
+    const showChildName = Boolean(
+      childName && (children.length > 1 || childName !== 'Child')
+    );
+
+    return {
+      id: item.id,
+      lifeArea: 'kid' as const,
+      label: LIFE_AREA_LABELS.kid,
+      priority: 'normal' as const,
+      title: item.title,
+      detail: `${showChildName ? `${childName} • ` : ''}${item.startTime} - ${item.endTime}${item.notes ? ` • ${item.notes}` : ''}`,
+      time: item.startTime,
+      sortMinutes: getSortMinutes(item.startTime, 'morning')
+    };
+  });
 
   const taskItems = tasks
     .filter((task) => !task.isDone)
     .map((task) => {
       const dueDateStatus = classifyDueDate(task.dueDate, now);
+      const baseDetail = task.dueDate ? `Due ${task.dueDate}` : 'Open to-do';
 
       return {
         id: task.id,
@@ -142,7 +155,7 @@ function buildTimelineItems(
               ? ('urgent' as const)
               : ('normal' as const),
         title: task.title,
-        detail: task.dueDate ? `Due ${task.dueDate}` : 'Open to-do',
+        detail: task.assignedTo ? `${baseDetail} • For ${task.assignedTo}` : baseDetail,
         time: task.dueDate ?? 'Today',
         sortMinutes: task.dueDate
           ? getSortMinutes(task.dueDate, 'evening')
@@ -203,6 +216,7 @@ function buildTimelineSections(timelineItems: TimelineItem[]): TimelineSection[]
 
 export function TodayScreen() {
   const {
+    children,
     groceryItems,
     markMedicineTaken,
     medicineDoseLogs,
@@ -212,9 +226,19 @@ export function TodayScreen() {
     toggleGroceryItemChecked,
     toggleTaskDone
   } = useAppState();
+  const [isBrainDumpOpen, setIsBrainDumpOpen] = useState(false);
+  const [lastSavedBrainDumpMessage, setLastSavedBrainDumpMessage] = useState<string | null>(null);
   const timelineItems = useMemo(
-    () => buildTimelineItems({ tasks, groceryItems, scheduleItems, medicines, medicineDoseLogs }),
-    [groceryItems, medicineDoseLogs, medicines, scheduleItems, tasks]
+    () =>
+      buildTimelineItems({
+        children,
+        tasks,
+        groceryItems,
+        scheduleItems,
+        medicines,
+        medicineDoseLogs
+      }),
+    [children, groceryItems, medicineDoseLogs, medicines, scheduleItems, tasks]
   );
   const timelineSections = useMemo(() => buildTimelineSections(timelineItems), [timelineItems]);
   const urgentCount = timelineItems.filter((item) => item.priority === 'urgent').length;
@@ -265,6 +289,45 @@ export function TodayScreen() {
           {timelineItems.length} items across work, child, health, and household.
         </Text>
       </View>
+
+      <View style={styles.brainDumpPanel}>
+        <View style={styles.brainDumpCopy}>
+          <Text style={styles.brainDumpTitle}>1-Tap Voice Brain Dump</Text>
+          <Text style={styles.brainDumpText}>
+            Unload tasks, partner reminders, groceries, and kid schedules all at once.
+          </Text>
+        </View>
+        <Pressable
+          accessibilityLabel="Open 1-Tap Voice Brain Dump"
+          accessibilityRole="button"
+          onPress={() => {
+            setLastSavedBrainDumpMessage(null);
+            setIsBrainDumpOpen(true);
+          }}
+          style={({ pressed }) => [
+            styles.brainDumpButton,
+            pressed ? styles.actionButtonPressed : null
+          ]}
+        >
+          <Text style={styles.brainDumpButtonText}>Brain Dump</Text>
+        </Pressable>
+      </View>
+
+      {lastSavedBrainDumpMessage ? (
+        <View style={styles.brainDumpBanner}>
+          <Text style={styles.brainDumpBannerText}>{lastSavedBrainDumpMessage}</Text>
+        </View>
+      ) : null}
+
+      <BrainDumpModal
+        onClose={() => setIsBrainDumpOpen(false)}
+        onSaved={(count) =>
+          setLastSavedBrainDumpMessage(
+            `Sorted ${count} ${count === 1 ? 'item' : 'items'} out of your head and into RemoteMom.`
+          )
+        }
+        visible={isBrainDumpOpen}
+      />
 
       <View style={styles.priorityStrip}>
         <View style={styles.priorityItem}>
@@ -414,6 +477,57 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 8
+  },
+  brainDumpBanner: {
+    backgroundColor: '#E7F5F4',
+    borderColor: '#A8DAD8',
+    borderRadius: 8,
+    borderWidth: 1,
+    paddingHorizontal: 14,
+    paddingVertical: 10
+  },
+  brainDumpBannerText: {
+    color: '#0F6F76',
+    fontSize: 14,
+    fontWeight: '700'
+  },
+  brainDumpButton: {
+    alignItems: 'center',
+    backgroundColor: LIFE_AREA_COLORS.work,
+    borderRadius: 8,
+    justifyContent: 'center',
+    minHeight: 44,
+    paddingHorizontal: 14,
+    paddingVertical: 10
+  },
+  brainDumpButtonText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '700'
+  },
+  brainDumpCopy: {
+    flex: 1,
+    gap: 3
+  },
+  brainDumpPanel: {
+    alignItems: 'center',
+    backgroundColor: '#E7F5F4',
+    borderColor: '#BFE3E0',
+    borderRadius: 8,
+    borderWidth: 1,
+    flexDirection: 'row',
+    gap: 12,
+    padding: 14
+  },
+  brainDumpText: {
+    color: SURFACE_COLORS.muted,
+    fontSize: 13,
+    lineHeight: 18
+  },
+  brainDumpTitle: {
+    color: SURFACE_COLORS.text,
+    fontSize: 16,
+    fontWeight: '700'
   },
   brandCopy: {
     flex: 1,

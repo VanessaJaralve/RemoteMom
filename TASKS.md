@@ -10,23 +10,24 @@
 
 ## Phase 1: Multi-Child + 1-Tap Voice Brain Dump (Local, $0 Cost)
 
-- [ ] **Multi-Child State & Persistence** (`src/state/AppState.tsx`, `src/state/persistence.ts`)
-  - [ ] Add `addChild`, `renameChild`, and safe `deleteChild` actions (preserving existing saved data)
-  - [ ] Allow `addScheduleItem` / `updateScheduleItem` and `addMedicine` / `updateMedicine` to target any `childId`
-- [ ] **Multi-Child UI** (`src/screens/KidScreen.tsx`, `src/screens/HealthScreen.tsx`, `src/screens/TodayScreen.tsx`)
-  - [ ] Add child filter pills (`All kids`, per-child chips, `+ Add child`) and child selector in `KidScreen`
-  - [ ] Dynamically populate `"Who this is for"` buttons in `HealthScreen` from `children`
-  - [ ] Show child name tags on `TodayScreen` schedule cards when 2+ children exist
-- [ ] **Partner-Tag Readiness** (`src/models/Task.ts`, `src/state/persistence.ts`)
-  - [ ] Add backward-compatible optional `assignedTo?: string` field on tasks (e.g., `"For Mark"`)
-- [ ] **1-Tap Voice Brain Dump** (`src/components/BrainDumpModal.tsx`, `src/utils/brainDumpParser.ts`, `api/brain-dump.js`)
-  - [ ] Add prominent **"Brain Dump"** entry point on `TodayScreen`
-  - [ ] Support voice capture / quick dictation input with editable preview cards routed to To-Dos, Groceries, Kid Schedule, and Medicine
-  - [ ] Build offline smart parser fallback ($0 local testing) + optional Vercel Gemini endpoint (`api/brain-dump.js`)
-  - [ ] Save all confirmed cards into `AppState` in one tap
+- [x] **Multi-Child State & Persistence** (`src/state/AppState.tsx`, `src/state/persistence.ts`)
+  - [x] Add `addChild`, `renameChild`, and safe `deleteChild` actions (preserving existing saved data)
+  - [x] Allow `addScheduleItem` / `updateScheduleItem` and `addMedicine` / `updateMedicine` to target any `childId`
+- [x] **Multi-Child UI** (`src/screens/KidScreen.tsx`, `src/screens/HealthScreen.tsx`, `src/screens/TodayScreen.tsx`)
+  - [x] Add child filter pills (`All kids`, per-child chips, `+ Add child`) and child selector in `KidScreen`
+  - [x] Dynamically populate `"Who this is for"` buttons in `HealthScreen` from `children`
+  - [x] Show child name tags on `TodayScreen` schedule cards when 2+ children exist
+- [x] **Partner-Tag Readiness** (`src/models/Task.ts`, `src/state/persistence.ts`)
+  - [x] Add backward-compatible optional `assignedTo?: string` field on tasks (e.g., `"For Mark"`)
+- [x] **1-Tap Voice Brain Dump** (`src/components/BrainDumpModal.tsx`, `src/utils/brainDumpParser.ts`, `api/brain-dump.js`)
+  - [x] Add prominent **"Brain Dump"** entry point on `TodayScreen`
+  - [x] Support voice capture / quick dictation input with editable preview cards routed to To-Dos, Groceries, Kid Schedule, and Medicine
+  - [x] Build offline smart parser fallback ($0 local testing) + optional Vercel Gemini endpoint (`api/brain-dump.js`)
+  - [x] Save all confirmed cards into `AppState` in one tap
 - [ ] **Tests & QA**
-  - [ ] Update existing single-child assertions and add unit/UI tests for Multi-Child & Voice Brain Dump
-  - [ ] Verify full Jest suite passes (`npx jest`) and test on phone via Expo
+  - [x] Update existing single-child assertions and add unit/UI tests for Multi-Child & Voice Brain Dump
+  - [x] Verify full Jest suite passes (`npx jest`) — 37/37 suites, 457/457 tests passing
+  - [ ] Test on phone via Expo (`npx expo start`)
 
 ---
 
@@ -63,3 +64,4 @@
 | Date | Update |
 | --- | --- |
 | 2026-12-11 | Cloned `RemoteMom`, verified 34/34 test suites (448 tests) pass, reviewed validation responses, and created `TASKS.md` roadmap. |
+| 2026-12-11 | Implemented Phase 1 on `feat/multi-child-voice-brain-dump`: Multi-Child support, optional task partner tags (`assignedTo`), 1-Tap Voice Brain Dump UI + local parser + Gemini Interactions API route (`api/brain-dump.js`). Verified `tsc --noEmit` and 37/37 Jest suites (457 tests) pass. |

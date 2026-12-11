@@ -15,6 +15,12 @@ import { useAppState } from '../state/AppState';
 import { findMedicineDoseLog } from '../utils/medicineDoseLogs';
 import { formatReminderLabel } from '../utils/reminders';
 
+const MEDICINE_TIME_PRESETS = [
+  { label: 'Once daily', timesText: '8:00 AM' },
+  { label: 'Twice daily', timesText: '8:00 AM, 8:00 PM' },
+  { label: 'Bedtime', timesText: '8:00 PM' }
+];
+
 function parseTimes(timesText: string) {
   return timesText
     .split(',')
@@ -22,17 +28,10 @@ function parseTimes(timesText: string) {
     .filter(Boolean);
 }
 
-const MEDICINE_PERSON_OPTIONS = ['Mom', 'Child'];
-
-const MEDICINE_TIME_PRESETS = [
-  { label: 'Once daily', timesText: '8:00 AM' },
-  { label: 'Twice daily', timesText: '8:00 AM, 8:00 PM' },
-  { label: 'Bedtime', timesText: '8:00 PM' }
-];
-
 export function HealthScreen() {
   const {
     addMedicine,
+    children,
     deleteMedicine,
     markMedicineTaken,
     medicineDoseLogs,
@@ -46,6 +45,11 @@ export function HealthScreen() {
   const [refillReminderThreshold, setRefillReminderThreshold] = useState('');
   const [editingMedicineId, setEditingMedicineId] = useState<string | null>(null);
   const [confirmingDeleteMedicineId, setConfirmingDeleteMedicineId] = useState<string | null>(null);
+
+  const personOptions = useMemo(() => {
+    const names = ['Mom', ...children.map((child) => child.name)];
+    return Array.from(new Set(names));
+  }, [children]);
 
   const trackedPeople = useMemo(
     () => Array.from(new Set(medicines.map((medicine) => medicine.personName))),
@@ -137,7 +141,7 @@ export function HealthScreen() {
         <View style={styles.presetGroup}>
           <Text style={styles.presetLabel}>Who this is for</Text>
           <View style={styles.presetRow}>
-            {MEDICINE_PERSON_OPTIONS.map((person) => {
+            {personOptions.map((person) => {
               const isSelected = personName === person;
 
               return (
