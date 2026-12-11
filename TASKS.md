@@ -24,10 +24,10 @@
   - [x] Support voice capture / quick dictation input with editable preview cards routed to To-Dos, Groceries, Kid Schedule, and Medicine
   - [x] Build offline smart parser fallback ($0 local testing) + optional Vercel Gemini endpoint (`api/brain-dump.js`)
   - [x] Save all confirmed cards into `AppState` in one tap
-- [ ] **Tests & QA**
+- [x] **Tests & QA**
   - [x] Update existing single-child assertions and add unit/UI tests for Multi-Child & Voice Brain Dump
-  - [x] Verify full Jest suite passes (`npx jest`) — 37/37 suites, 457/457 tests passing
-  - [ ] Test on phone via Expo (`npx expo start`)
+  - [x] Verify full Jest suite passes (`npx jest`) — 37/37 suites, 459/459 tests passing
+  - [x] Test on phone via Expo (`npx expo start --offline`) — confirmed Brain Dump & date/tag editing working on device
 
 ---
 
@@ -65,3 +65,4 @@
 | --- | --- |
 | 2026-12-11 | Cloned `RemoteMom`, verified 34/34 test suites (448 tests) pass, reviewed validation responses, and created `TASKS.md` roadmap. |
 | 2026-12-11 | Implemented Phase 1 on `feat/multi-child-voice-brain-dump`: Multi-Child support, optional task partner tags (`assignedTo`), 1-Tap Voice Brain Dump UI + local parser + Gemini Interactions API route (`api/brain-dump.js`). Verified `tsc --noEmit` and 37/37 Jest suites (457 tests) pass. |
+| 2026-12-12 | Phone-tested in Expo Go (`async-storage@2.2.0`), fixed month/full-date parsing, added `Coming up later` section, explicit tab destination labels, and inline tag + due-date editing on Brain Dump cards (37/37 suites, 459/459 tests passing). Phase 1 complete! |
