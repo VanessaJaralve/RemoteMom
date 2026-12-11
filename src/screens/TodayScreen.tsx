@@ -26,6 +26,7 @@ type TimelineItem = {
   lifeArea: TodayLifeArea;
   label: string;
   priority: 'urgent' | 'overdue' | 'normal';
+  isFuture?: boolean;
   title: string;
   detail: string;
   time: string;
@@ -154,6 +155,7 @@ function buildTimelineItems(
             : dueDateStatus === 'today'
               ? ('urgent' as const)
               : ('normal' as const),
+        isFuture: dueDateStatus === 'future',
         title: task.title,
         detail: task.assignedTo ? `${baseDetail} • For ${task.assignedTo}` : baseDetail,
         time: task.dueDate ?? 'Today',
@@ -197,10 +199,12 @@ function buildTimelineItems(
 }
 
 function buildTimelineSections(timelineItems: TimelineItem[]): TimelineSection[] {
-  const morningItems = timelineItems.filter((item) => item.sortMinutes < 12 * 60);
-  const eveningItems = timelineItems.filter((item) => item.sortMinutes >= 12 * 60);
+  const todayItems = timelineItems.filter((item) => !item.isFuture);
+  const futureItems = timelineItems.filter((item) => item.isFuture);
+  const morningItems = todayItems.filter((item) => item.sortMinutes < 12 * 60);
+  const eveningItems = todayItems.filter((item) => item.sortMinutes >= 12 * 60);
 
-  return [
+  const sections: TimelineSection[] = [
     {
       label: 'Morning',
       timeRange: '6:00 AM - 12:00 PM',
@@ -212,6 +216,16 @@ function buildTimelineSections(timelineItems: TimelineItem[]): TimelineSection[]
       items: eveningItems
     }
   ];
+
+  if (futureItems.length > 0) {
+    sections.push({
+      label: 'Coming up later',
+      timeRange: 'Future dates & months',
+      items: futureItems
+    });
+  }
+
+  return sections;
 }
 
 export function TodayScreen() {

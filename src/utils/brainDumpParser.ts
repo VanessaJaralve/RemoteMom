@@ -126,7 +126,15 @@ const WORK_KEYWORDS = [
   'project',
   'deadline',
   'boss',
-  'team'
+  'team',
+  'work',
+  'freelance',
+  'resume',
+  'apply',
+  'application',
+  'submit',
+  'blog',
+  'post'
 ];
 
 const HOUSEHOLD_KEYWORDS = [
@@ -148,7 +156,9 @@ const HOUSEHOLD_KEYWORDS = [
   'groceries',
   'costco',
   'target',
-  'errand'
+  'errand',
+  'taxes',
+  'utilities'
 ];
 
 const KID_TASK_KEYWORDS = [
@@ -165,7 +175,15 @@ const KID_TASK_KEYWORDS = [
   'camp',
   'uniform',
   'recital',
-  'diaper bag'
+  'diaper bag',
+  'enrollment',
+  'vaccine',
+  'checkup',
+  'birthday',
+  'baby',
+  'toddler',
+  'kids',
+  'child'
 ];
 
 const SCHEDULE_KEYWORDS = [
@@ -338,11 +356,51 @@ function matchChildInText(text: string, children: Child[]): Child | undefined {
   return undefined;
 }
 
+const CANONICAL_MONTH_NAMES: Record<string, string> = {
+  jan: 'January',
+  january: 'January',
+  feb: 'February',
+  february: 'February',
+  mar: 'March',
+  march: 'March',
+  apr: 'April',
+  april: 'April',
+  may: 'May',
+  jun: 'June',
+  june: 'June',
+  jul: 'July',
+  july: 'July',
+  aug: 'August',
+  august: 'August',
+  sep: 'September',
+  sept: 'September',
+  september: 'September',
+  oct: 'October',
+  october: 'October',
+  nov: 'November',
+  november: 'November',
+  dec: 'December',
+  december: 'December'
+};
+
 function extractDueDate(text: string): { dueDate?: string; cleanedText: string } {
+  const monthMatch = text.match(
+    /\b(?:in|by|for|this|next)?\s*(january|jan|february|feb|march|mar|april|apr|may|june|jun|july|jul|august|aug|september|sept|sep|october|oct|november|nov|december|dec)(?:\s+(\d{4}))?\b/i
+  );
+
+  if (monthMatch) {
+    const canonicalMonth = CANONICAL_MONTH_NAMES[monthMatch[1].toLowerCase()];
+    const yearSuffix = monthMatch[2] ? ` ${monthMatch[2]}` : '';
+    const cleanedText = text.replace(monthMatch[0], ' ').replace(/\s+/g, ' ').trim();
+    return { dueDate: `${canonicalMonth}${yearSuffix}`, cleanedText };
+  }
+
   const patterns: Array<{ regex: RegExp; label: string }> = [
     { regex: /\btonight\b/i, label: 'Tonight' },
     { regex: /\btoday\b/i, label: 'Today' },
     { regex: /\btomorrow\b/i, label: 'Tomorrow' },
+    { regex: /\bnext\s+month\b/i, label: 'Next month' },
+    { regex: /\bnext\s+week\b/i, label: 'Next week' },
     { regex: /\b(?:on\s+)?(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i, label: '' }
   ];
 

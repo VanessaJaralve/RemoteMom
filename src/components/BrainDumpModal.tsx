@@ -10,6 +10,7 @@ import {
 
 import { LIFE_AREA_COLORS, SURFACE_COLORS } from '../constants/colors';
 import type { Child } from '../models/Child';
+import type { TaskLifeArea } from '../models/Task';
 import { useAppState } from '../state/AppState';
 import {
   parseBrainDumpText,
@@ -41,10 +42,26 @@ type BrainDumpModalProps = {
 };
 
 const KIND_LABELS: Record<BrainDumpItemDraft['kind'], string> = {
-  task: 'To-Do',
-  grocery: 'Grocery',
-  schedule: 'Kid Schedule',
-  medicine: 'Health'
+  task: 'Saves to To-Dos tab',
+  grocery: 'Saves to Grocery tab',
+  schedule: 'Saves to Kid tab',
+  medicine: 'Saves to Health tab'
+};
+
+const TASK_LIFE_AREAS: TaskLifeArea[] = ['work', 'kid', 'household', 'self'];
+
+const TASK_LIFE_AREA_LABELS: Record<TaskLifeArea, string> = {
+  work: 'Work',
+  kid: 'Kid',
+  household: 'Household',
+  self: 'Self'
+};
+
+const TASK_LIFE_AREA_COLORS: Record<TaskLifeArea, string> = {
+  work: LIFE_AREA_COLORS.work,
+  kid: LIFE_AREA_COLORS.kid,
+  household: LIFE_AREA_COLORS.household,
+  self: LIFE_AREA_COLORS.health
 };
 
 const KIND_COLORS: Record<BrainDumpItemDraft['kind'], string> = {
@@ -360,6 +377,14 @@ export function BrainDumpModal({
     );
   };
 
+  const updateTaskDraftLifeArea = (draftId: string, lifeArea: TaskLifeArea) => {
+    setDrafts((current) =>
+      current.map((draft) =>
+        draft.id === draftId && draft.kind === 'task' ? { ...draft, lifeArea } : draft
+      )
+    );
+  };
+
   const handleSaveSelected = () => {
     const selectedItems = drafts.filter((item) => item.selected);
 
@@ -512,12 +537,8 @@ export function BrainDumpModal({
                 ) : null}
 
                 {drafts.map((item) => (
-                  <Pressable
-                    accessibilityLabel={`${item.selected ? 'Deselect' : 'Select'} parsed item`}
-                    accessibilityRole="checkbox"
-                    accessibilityState={{ checked: item.selected }}
+                  <View
                     key={item.id}
-                    onPress={() => toggleDraftSelected(item.id)}
                     style={[styles.draftCard, !item.selected && styles.draftCardUnselected]}
                   >
                     <View style={styles.draftHeader}>
@@ -539,18 +560,57 @@ export function BrainDumpModal({
                           <Text style={styles.childBadgeText}>{item.childName}</Text>
                         </View>
                       ) : null}
-                      <Text style={styles.checkIndicator}>
-                        {item.selected ? 'Included' : 'Skipped'}
-                      </Text>
+                      <Pressable
+                        accessibilityLabel={`${item.selected ? 'Deselect' : 'Select'} parsed item`}
+                        accessibilityRole="checkbox"
+                        accessibilityState={{ checked: item.selected }}
+                        onPress={() => toggleDraftSelected(item.id)}
+                        style={styles.includeToggle}
+                      >
+                        <Text style={styles.checkIndicator}>
+                          {item.selected ? 'Included' : 'Skipped'}
+                        </Text>
+                      </Pressable>
                     </View>
 
                     {item.kind === 'task' ? (
                       <>
                         <Text style={styles.draftTitle}>{item.title}</Text>
                         <Text style={styles.draftMeta}>
-                          {item.lifeArea.toUpperCase()}
-                          {item.dueDate ? ` • Due ${item.dueDate}` : ''}
+                          Tag in To-Dos: {TASK_LIFE_AREA_LABELS[item.lifeArea]}
+                          {item.dueDate ? ` • Due ${item.dueDate}` : ' • No due date'}
                         </Text>
+                        <View style={styles.lifeAreaRow}>
+                          {TASK_LIFE_AREAS.map((area) => {
+                            const isActive = item.lifeArea === area;
+                            return (
+                              <Pressable
+                                accessibilityLabel={`Set ${item.title} tag to ${TASK_LIFE_AREA_LABELS[area]}`}
+                                accessibilityRole="button"
+                                key={area}
+                                onPress={() => updateTaskDraftLifeArea(item.id, area)}
+                                style={[
+                                  styles.lifeAreaChip,
+                                  {
+                                    backgroundColor: isActive
+                                      ? TASK_LIFE_AREA_COLORS[area]
+                                      : '#FFFFFF',
+                                    borderColor: TASK_LIFE_AREA_COLORS[area]
+                                  }
+                                ]}
+                              >
+                                <Text
+                                  style={[
+                                    styles.lifeAreaChipText,
+                                    { color: isActive ? '#FFFFFF' : TASK_LIFE_AREA_COLORS[area] }
+                                  ]}
+                                >
+                                  {TASK_LIFE_AREA_LABELS[area]}
+                                </Text>
+                              </Pressable>
+                            );
+                          })}
+                        </View>
                       </>
                     ) : null}
 
@@ -558,7 +618,7 @@ export function BrainDumpModal({
                       <>
                         <Text style={styles.draftTitle}>{item.itemName}</Text>
                         <Text style={styles.draftMeta}>
-                          {item.category}
+                          Aisle: {item.category}
                           {item.isRecurring ? ' • Recurring' : ''}
                         </Text>
                       </>
@@ -582,7 +642,7 @@ export function BrainDumpModal({
                         </Text>
                       </>
                     ) : null}
-                  </Pressable>
+                  </View>
                 ))}
 
                 <Pressable
@@ -713,6 +773,11 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20
   },
+  includeToggle: {
+    marginLeft: 'auto',
+    paddingHorizontal: 6,
+    paddingVertical: 4
+  },
   kindBadge: {
     borderRadius: 5,
     paddingHorizontal: 8,
@@ -723,6 +788,22 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '700',
     textTransform: 'uppercase'
+  },
+  lifeAreaChip: {
+    borderRadius: 5,
+    borderWidth: 1,
+    paddingHorizontal: 10,
+    paddingVertical: 5
+  },
+  lifeAreaChipText: {
+    fontSize: 12,
+    fontWeight: '700'
+  },
+  lifeAreaRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+    marginTop: 4
   },
   medicineNotice: {
     backgroundColor: '#FFF8E5',

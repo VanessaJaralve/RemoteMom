@@ -123,4 +123,27 @@ describe('1-Tap Voice Brain Dump UI flow', () => {
       ])
     );
   });
+
+  it('parses a month without an exact date into Coming up later and allows switching tags before saving', async () => {
+    const { getByLabelText, getByText } = await renderWithAppState(<TodayScreen />);
+
+    await fireEvent.press(getByLabelText('Open 1-Tap Voice Brain Dump'));
+    await fireEvent.changeText(
+      getByLabelText('Brain dump text'),
+      'Renew car registration in January'
+    );
+    await fireEvent.press(getByLabelText('Sort brain dump'));
+
+    await waitFor(() => expect(getByText('Saves to To-Dos tab')).toBeOnTheScreen());
+    expect(getByText('Tag in To-Dos: Household • Due January')).toBeOnTheScreen();
+
+    await fireEvent.press(getByLabelText('Set Renew car registration tag to Work'));
+    expect(getByText('Tag in To-Dos: Work • Due January')).toBeOnTheScreen();
+
+    await fireEvent.press(getByLabelText('Save sorted brain dump items'));
+
+    await waitFor(() => expect(getByText('Coming up later')).toBeOnTheScreen());
+    expect(getByText('Renew car registration')).toBeOnTheScreen();
+    expect(getByText('Due January')).toBeOnTheScreen();
+  });
 });
