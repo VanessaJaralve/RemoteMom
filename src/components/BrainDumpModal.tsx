@@ -16,6 +16,7 @@ import {
   parseBrainDumpText,
   type BrainDumpItemDraft
 } from '../utils/brainDumpParser';
+import { getLocalDateKey } from '../utils/dateTime';
 
 type SpeechRecognitionEventLike = {
   results?: ArrayLike<{
@@ -385,6 +386,21 @@ export function BrainDumpModal({
     );
   };
 
+  const updateTaskDraftDueDate = (draftId: string, dueDate: string) => {
+    setDrafts((current) =>
+      current.map((draft) =>
+        draft.id === draftId && draft.kind === 'task'
+          ? { ...draft, dueDate: dueDate || undefined }
+          : draft
+      )
+    );
+  };
+
+  const todayDateKey = getLocalDateKey();
+  const tomorrowDate = new Date();
+  tomorrowDate.setDate(tomorrowDate.getDate() + 1);
+  const tomorrowDateKey = getLocalDateKey(tomorrowDate);
+
   const handleSaveSelected = () => {
     const selectedItems = drafts.filter((item) => item.selected);
 
@@ -611,6 +627,41 @@ export function BrainDumpModal({
                             );
                           })}
                         </View>
+                        <View style={styles.dateEditor}>
+                          <TextInput
+                            accessibilityLabel={`Edit due date for ${item.title}`}
+                            onChangeText={(value) => updateTaskDraftDueDate(item.id, value)}
+                            placeholder="Due date (YYYY-MM-DD or Month)"
+                            style={styles.dateInput}
+                            value={item.dueDate ?? ''}
+                          />
+                          <View style={styles.lifeAreaRow}>
+                            <Pressable
+                              accessibilityLabel={`Set ${item.title} due date to today`}
+                              accessibilityRole="button"
+                              onPress={() => updateTaskDraftDueDate(item.id, todayDateKey)}
+                              style={styles.dateQuickChip}
+                            >
+                              <Text style={styles.dateQuickChipText}>Today</Text>
+                            </Pressable>
+                            <Pressable
+                              accessibilityLabel={`Set ${item.title} due date to tomorrow`}
+                              accessibilityRole="button"
+                              onPress={() => updateTaskDraftDueDate(item.id, tomorrowDateKey)}
+                              style={styles.dateQuickChip}
+                            >
+                              <Text style={styles.dateQuickChipText}>Tomorrow</Text>
+                            </Pressable>
+                            <Pressable
+                              accessibilityLabel={`Clear due date for ${item.title}`}
+                              accessibilityRole="button"
+                              onPress={() => updateTaskDraftDueDate(item.id, '')}
+                              style={styles.dateQuickChip}
+                            >
+                              <Text style={styles.dateQuickChipText}>No date</Text>
+                            </Pressable>
+                          </View>
+                        </View>
                       </>
                     ) : null}
 
@@ -719,6 +770,33 @@ const styles = StyleSheet.create({
   closeButtonText: {
     color: SURFACE_COLORS.text,
     fontSize: 14,
+    fontWeight: '700'
+  },
+  dateEditor: {
+    gap: 6,
+    marginTop: 6
+  },
+  dateInput: {
+    backgroundColor: '#FFFFFF',
+    borderColor: SURFACE_COLORS.border,
+    borderRadius: 6,
+    borderWidth: 1,
+    color: SURFACE_COLORS.text,
+    fontSize: 14,
+    paddingHorizontal: 10,
+    paddingVertical: 8
+  },
+  dateQuickChip: {
+    backgroundColor: '#F7F4EF',
+    borderColor: SURFACE_COLORS.border,
+    borderRadius: 5,
+    borderWidth: 1,
+    paddingHorizontal: 10,
+    paddingVertical: 5
+  },
+  dateQuickChipText: {
+    color: SURFACE_COLORS.text,
+    fontSize: 12,
     fontWeight: '700'
   },
   draftCard: {

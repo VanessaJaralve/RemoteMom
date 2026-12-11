@@ -383,16 +383,136 @@ const CANONICAL_MONTH_NAMES: Record<string, string> = {
   december: 'December'
 };
 
-function extractDueDate(text: string): { dueDate?: string; cleanedText: string } {
+const MONTH_NUMBER_BY_NAME: Record<string, number> = {
+  jan: 1,
+  january: 1,
+  feb: 2,
+  february: 2,
+  mar: 3,
+  march: 3,
+  apr: 4,
+  april: 4,
+  may: 5,
+  jun: 6,
+  june: 6,
+  jul: 7,
+  july: 7,
+  aug: 8,
+  august: 8,
+  sep: 9,
+  sept: 9,
+  september: 9,
+  oct: 10,
+  october: 10,
+  nov: 11,
+  november: 11,
+  dec: 12,
+  december: 12
+};
+
+function formatDateKey(year: number, month: number, day: number): string | null {
+  const date = new Date(year, month - 1, day);
+  if (
+    date.getFullYear() !== year ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day
+  ) {
+    return null;
+  }
+
+  const mm = String(month).padStart(2, '0');
+  const dd = String(day).padStart(2, '0');
+  return `${year}-${mm}-${dd}`;
+}
+
+function inferYearForMonthDay(month: number, day: number, now = new Date()) {
+  const currentYear = now.getFullYear();
+  const candidate = new Date(currentYear, month - 1, day);
+  const startOfToday = new Date(currentYear, now.getMonth(), now.getDate());
+  return candidate < startOfToday ? currentYear + 1 : currentYear;
+}
+
+function stripMatchedDate(text: string, matched: string) {
+  return text
+    .replace(matched, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/^[,\s-]+|[,\s-]+$/g, '')
+    .trim();
+}
+
+function extractDueDate(text: string, now = new Date()): { dueDate?: string; cleanedText: string } {
+  // 1. ISO date: YYYY-MM-DD (e.g., 2026-12-19)
+  const isoMatch = text.match(/\b(?:on\s+|by\s+|for\s+)?(\d{4})-(\d{2})-(\d{2})\b/i);
+  if (isoMatch) {
+    const formatted = formatDateKey(
+      Number(isoMatch[1]),
+      Number(isoMatch[2]),
+      Number(isoMatch[3])
+    );
+    if (formatted) {
+      return { dueDate: formatted, cleanedText: stripMatchedDate(text, isoMatch[0]) };
+    }
+  }
+
+  // 2. Month Day[, YYYY] (e.g., Dec 19 2026, December 19, 2026, on Jan 5th)
+  const monthDayMatch = text.match(
+    /\b(?:(?:on|by|for)\s+)?(january|jan|february|feb|march|mar|april|apr|may|june|jun|july|jul|august|aug|september|sept|sep|october|oct|november|nov|december|dec)\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?\b/i
+  );
+  if (monthDayMatch) {
+    const month = MONTH_NUMBER_BY_NAME[monthDayMatch[1].toLowerCase()];
+    const day = Number(monthDayMatch[2]);
+    const year = monthDayMatch[3]
+      ? Number(monthDayMatch[3])
+      : inferYearForMonthDay(month, day, now);
+    const formatted = formatDateKey(year, month, day);
+    if (formatted) {
+      return { dueDate: formatted, cleanedText: stripMatchedDate(text, monthDayMatch[0]) };
+    }
+  }
+
+  // 3. Day Month [YYYY] (e.g., 19 Dec 2026, 19 December)
+  const dayMonthMatch = text.match(
+    /\b(?:(?:on|by|for)\s+)?(\d{1,2})(?:st|nd|rd|th)?\s+(january|jan|february|feb|march|mar|april|apr|may|june|jun|july|jul|august|aug|september|sept|sep|october|oct|november|nov|december|dec)\.?(?:,?\s+(\d{4}))?\b/i
+  );
+  if (dayMonthMatch) {
+    const day = Number(dayMonthMatch[1]);
+    const month = MONTH_NUMBER_BY_NAME[dayMonthMatch[2].toLowerCase()];
+    const year = dayMonthMatch[3]
+      ? Number(dayMonthMatch[3])
+      : inferYearForMonthDay(month, day, now);
+    const formatted = formatDateKey(year, month, day);
+    if (formatted) {
+      return { dueDate: formatted, cleanedText: stripMatchedDate(text, dayMonthMatch[0]) };
+    }
+  }
+
+  // 4. Numeric slash date: MM/DD[/YYYY] (e.g., 12/19/2026)
+  const slashMatch = text.match(/\b(?:(?:on|by|for)\s+)?(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/i);
+  if (slashMatch) {
+    const month = Number(slashMatch[1]);
+    const day = Number(slashMatch[2]);
+    let year = slashMatch[3] ? Number(slashMatch[3]) : inferYearForMonthDay(month, day, now);
+    if (year < 100) {
+      year += 2000;
+    }
+    const formatted = formatDateKey(year, month, day);
+    if (formatted) {
+      return { dueDate: formatted, cleanedText: stripMatchedDate(text, slashMatch[0]) };
+    }
+  }
+
+  // 5. Month only (e.g., in January, December 2026)
   const monthMatch = text.match(
-    /\b(?:in|by|for|this|next)?\s*(january|jan|february|feb|march|mar|april|apr|may|june|jun|july|jul|august|aug|september|sept|sep|october|oct|november|nov|december|dec)(?:\s+(\d{4}))?\b/i
+    /\b(?:(?:in|by|for|this|next)\s+)?(january|jan|february|feb|march|mar|april|apr|may|june|jun|july|jul|august|aug|september|sept|sep|october|oct|november|nov|december|dec)\.?(?:\s+(\d{4}))?\b/i
   );
 
   if (monthMatch) {
     const canonicalMonth = CANONICAL_MONTH_NAMES[monthMatch[1].toLowerCase()];
     const yearSuffix = monthMatch[2] ? ` ${monthMatch[2]}` : '';
-    const cleanedText = text.replace(monthMatch[0], ' ').replace(/\s+/g, ' ').trim();
-    return { dueDate: `${canonicalMonth}${yearSuffix}`, cleanedText };
+    return {
+      dueDate: `${canonicalMonth}${yearSuffix}`,
+      cleanedText: stripMatchedDate(text, monthMatch[0])
+    };
   }
 
   const patterns: Array<{ regex: RegExp; label: string }> = [
@@ -408,8 +528,7 @@ function extractDueDate(text: string): { dueDate?: string; cleanedText: string }
     const match = text.match(pattern.regex);
     if (match) {
       const label = pattern.label || capitalizeFirst(match[1]);
-      const cleanedText = text.replace(match[0], ' ').replace(/\s+/g, ' ').trim();
-      return { dueDate: label, cleanedText };
+      return { dueDate: label, cleanedText: stripMatchedDate(text, match[0]) };
     }
   }
 

@@ -70,6 +70,31 @@ describe('parseBrainDumpText', () => {
       ])
     );
   });
+  it('parses full natural dates like Dec 19 2026 without leaving the day and year in the title', () => {
+    expect(parseBrainDumpText('Neuro Dec 19 2026', children).items).toEqual([
+      expect.objectContaining({
+        kind: 'task',
+        title: 'Neuro',
+        dueDate: '2026-12-19'
+      })
+    ]);
+
+    expect(parseBrainDumpText('Neuro appointment 19 Dec 2026', children).items).toEqual([
+      expect.objectContaining({
+        kind: 'task',
+        title: 'Neuro appointment',
+        dueDate: '2026-12-19'
+      })
+    ]);
+
+    expect(parseBrainDumpText('Call clinic 12/19/2026', children).items).toEqual([
+      expect.objectContaining({
+        kind: 'task',
+        title: 'Call clinic',
+        dueDate: '2026-12-19'
+      })
+    ]);
+  });
 });
 
 describe('1-Tap Voice Brain Dump UI flow', () => {
@@ -140,10 +165,16 @@ describe('1-Tap Voice Brain Dump UI flow', () => {
     await fireEvent.press(getByLabelText('Set Renew car registration tag to Work'));
     expect(getByText('Tag in To-Dos: Work • Due January')).toBeOnTheScreen();
 
+    await fireEvent.changeText(
+      getByLabelText('Edit due date for Renew car registration'),
+      '2027-01-19'
+    );
+    expect(getByText('Tag in To-Dos: Work • Due 2027-01-19')).toBeOnTheScreen();
+
     await fireEvent.press(getByLabelText('Save sorted brain dump items'));
 
     await waitFor(() => expect(getByText('Coming up later')).toBeOnTheScreen());
     expect(getByText('Renew car registration')).toBeOnTheScreen();
-    expect(getByText('Due January')).toBeOnTheScreen();
+    expect(getByText('Due 2027-01-19')).toBeOnTheScreen();
   });
 });
