@@ -93,6 +93,7 @@ function isTask(value: unknown): value is Task {
     isString(value.title) &&
     isTaskLifeArea(value.lifeArea) &&
     isOptionalString(value.dueDate) &&
+    isOptionalString(value.assignedTo) &&
     isOptionalString(value.reminderTime) &&
     isOptionalBoolean(value.reminderEnabled) &&
     isBoolean(value.isDone)

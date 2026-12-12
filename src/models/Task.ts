@@ -5,6 +5,7 @@ export type Task = {
   title: string;
   lifeArea: TaskLifeArea;
   dueDate?: string;
+  assignedTo?: string;
   reminderTime?: string;
   reminderEnabled?: boolean;
   isDone: boolean;

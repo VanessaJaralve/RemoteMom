@@ -34,7 +34,24 @@ function sortByStartTime(items: ScheduleItem[]) {
 }
 
 export function KidScreen() {
-  const { addScheduleItem, deleteScheduleItem, scheduleItems, updateScheduleItem } = useAppState();
+  const {
+    addChild,
+    addScheduleItem,
+    children,
+    deleteChild,
+    deleteScheduleItem,
+    renameChild,
+    scheduleItems,
+    updateScheduleItem
+  } = useAppState();
+  const [selectedFilterChildId, setSelectedFilterChildId] = useState<string>('all');
+  const [selectedFormChildId, setSelectedFormChildId] = useState<string>(
+    children[0]?.id ?? 'child-default'
+  );
+  const [isAddingChild, setIsAddingChild] = useState(false);
+  const [newChildName, setNewChildName] = useState('');
+  const [renamingChildId, setRenamingChildId] = useState<string | null>(null);
+  const [renamingChildName, setRenamingChildName] = useState('');
   const [title, setTitle] = useState('');
   const [startTime, setStartTime] = useState('');
   const [endTime, setEndTime] = useState('');
@@ -44,7 +61,34 @@ export function KidScreen() {
   const [editingItemId, setEditingItemId] = useState<string | null>(null);
   const [confirmingDeleteItemId, setConfirmingDeleteItemId] = useState<string | null>(null);
 
-  const sortedScheduleItems = useMemo(() => sortByStartTime(scheduleItems), [scheduleItems]);
+  const activeFilterChildId =
+    selectedFilterChildId === 'all' || children.some((c) => c.id === selectedFilterChildId)
+      ? selectedFilterChildId
+      : 'all';
+
+  const activeFormChildId = children.some((c) => c.id === selectedFormChildId)
+    ? selectedFormChildId
+    : children[0]?.id ?? 'child-default';
+
+  const childNameById = useMemo(
+    () => new Map(children.map((child) => [child.id, child.name])),
+    [children]
+  );
+
+  const filteredScheduleItems = useMemo(() => {
+    if (activeFilterChildId === 'all') {
+      return scheduleItems;
+    }
+
+    return scheduleItems.filter(
+      (item) => (item.childId ?? children[0]?.id) === activeFilterChildId
+    );
+  }, [activeFilterChildId, children, scheduleItems]);
+
+  const sortedScheduleItems = useMemo(
+    () => sortByStartTime(filteredScheduleItems),
+    [filteredScheduleItems]
+  );
 
   const resetForm = () => {
     setTitle('');
@@ -55,6 +99,29 @@ export function KidScreen() {
     setRecurrenceRule('');
     setEditingItemId(null);
     setConfirmingDeleteItemId(null);
+  };
+
+  const handleAddChild = () => {
+    const created = addChild(newChildName);
+
+    if (!created) {
+      return;
+    }
+
+    setNewChildName('');
+    setIsAddingChild(false);
+    setSelectedFormChildId(created.id);
+    setSelectedFilterChildId(created.id);
+  };
+
+  const handleSaveRenameChild = () => {
+    if (!renamingChildId || !renamingChildName.trim()) {
+      return;
+    }
+
+    renameChild(renamingChildId, renamingChildName);
+    setRenamingChildId(null);
+    setRenamingChildName('');
   };
 
   const handleSubmitScheduleItem = () => {
@@ -70,6 +137,7 @@ export function KidScreen() {
 
     const scheduleInput = {
       title: trimmedTitle,
+      childId: activeFormChildId,
       startTime: trimmedStartTime,
       endTime: trimmedEndTime,
       recurring,
@@ -88,6 +156,7 @@ export function KidScreen() {
 
   const startEditingScheduleItem = (item: ScheduleItem) => {
     setEditingItemId(item.id);
+    setSelectedFormChildId(item.childId ?? children[0]?.id ?? 'child-default');
     setTitle(item.title);
     setStartTime(item.startTime);
     setEndTime(item.endTime);
@@ -97,18 +166,228 @@ export function KidScreen() {
     setConfirmingDeleteItemId(null);
   };
 
+  const getScheduleTagLabel = (item: ScheduleItem) => {
+    const childName = item.childId ? childNameById.get(item.childId) : undefined;
+
+    if (children.length > 1 || (childName && childName !== 'Child')) {
+      return childName ?? 'Kid';
+    }
+
+    return 'Kid';
+  };
+
+  const selectedChildForManage =
+    activeFilterChildId !== 'all'
+      ? children.find((child) => child.id === activeFilterChildId) ?? null
+      : children.length === 1
+        ? children[0]
+        : null;
+
   return (
     <ScrollView
       contentContainerStyle={styles.content}
       style={styles.container}
     >
       <View style={styles.header}>
-        <Text style={styles.eyebrow}>Child</Text>
+        <Text style={styles.eyebrow}>{children.length > 1 ? 'Children' : 'Family schedule'}</Text>
         <Text style={styles.title}>Kid&apos;s Schedule</Text>
-        <Text style={styles.summary}>One-child MVP schedule</Text>
+        <Text style={styles.summary}>
+          {children.length} {children.length === 1 ? 'child' : 'children'} • {sortedScheduleItems.length}{' '}
+          {sortedScheduleItems.length === 1 ? 'item' : 'items'}
+        </Text>
+      </View>
+
+      <View style={styles.childrenBar}>
+        <View style={styles.presetRow}>
+          {children.length > 1 ? (
+            <Pressable
+              accessibilityLabel="Show all kids schedules"
+              accessibilityRole="button"
+              onPress={() => setSelectedFilterChildId('all')}
+              style={[
+                styles.presetButton,
+                activeFilterChildId === 'all' && styles.presetButtonActive
+              ]}
+            >
+              <Text
+                style={[
+                  styles.presetButtonText,
+                  activeFilterChildId === 'all' && styles.presetButtonTextActive
+                ]}
+              >
+                All kids
+              </Text>
+            </Pressable>
+          ) : null}
+          {children.map((child) => {
+            const isSelected =
+              children.length === 1 || activeFilterChildId === child.id;
+
+            return (
+              <Pressable
+                accessibilityLabel={`Filter schedule for ${child.name}`}
+                accessibilityRole="button"
+                key={child.id}
+                onPress={() => {
+                  setSelectedFilterChildId(child.id);
+                  setSelectedFormChildId(child.id);
+                }}
+                style={[styles.presetButton, isSelected && styles.presetButtonActive]}
+              >
+                <Text
+                  style={[
+                    styles.presetButtonText,
+                    isSelected && styles.presetButtonTextActive
+                  ]}
+                >
+                  {child.name}
+                </Text>
+              </Pressable>
+            );
+          })}
+          <Pressable
+            accessibilityLabel="Add another child"
+            accessibilityRole="button"
+            onPress={() => {
+              setIsAddingChild((current) => !current);
+              setRenamingChildId(null);
+            }}
+            style={styles.addChildChip}
+          >
+            <Text style={styles.addChildChipText}>+ Add child</Text>
+          </Pressable>
+        </View>
+
+        {selectedChildForManage && !isAddingChild && !renamingChildId ? (
+          <View style={styles.childManageRow}>
+            <Pressable
+              accessibilityLabel={`Rename ${selectedChildForManage.name}`}
+              accessibilityRole="button"
+              onPress={() => {
+                setRenamingChildId(selectedChildForManage.id);
+                setRenamingChildName(selectedChildForManage.name);
+              }}
+              style={styles.childManageButton}
+            >
+              <Text style={styles.childManageText}>
+                Rename {selectedChildForManage.name}
+              </Text>
+            </Pressable>
+            {children.length > 1 ? (
+              <Pressable
+                accessibilityLabel={`Remove ${selectedChildForManage.name}`}
+                accessibilityRole="button"
+                onPress={() => {
+                  deleteChild(selectedChildForManage.id);
+                  setSelectedFilterChildId('all');
+                }}
+                style={styles.childRemoveButton}
+              >
+                <Text style={styles.childRemoveText}>
+                  Remove {selectedChildForManage.name}
+                </Text>
+              </Pressable>
+            ) : null}
+          </View>
+        ) : null}
+
+        {isAddingChild ? (
+          <View style={styles.inlineChildForm}>
+            <TextInput
+              accessibilityLabel="New child name"
+              onChangeText={setNewChildName}
+              placeholder="Child's name (e.g., Emma)"
+              style={styles.input}
+              value={newChildName}
+            />
+            <View style={styles.itemActions}>
+              <Pressable
+                accessibilityLabel="Save new child"
+                accessibilityRole="button"
+                onPress={handleAddChild}
+                style={styles.addButton}
+              >
+                <Text style={styles.addButtonText}>Save Child</Text>
+              </Pressable>
+              <Pressable
+                accessibilityLabel="Cancel adding child"
+                accessibilityRole="button"
+                onPress={() => {
+                  setIsAddingChild(false);
+                  setNewChildName('');
+                }}
+                style={styles.cancelButton}
+              >
+                <Text style={styles.cancelButtonText}>Cancel</Text>
+              </Pressable>
+            </View>
+          </View>
+        ) : null}
+
+        {renamingChildId ? (
+          <View style={styles.inlineChildForm}>
+            <TextInput
+              accessibilityLabel="Edit child name"
+              onChangeText={setRenamingChildName}
+              placeholder="Child's name"
+              style={styles.input}
+              value={renamingChildName}
+            />
+            <View style={styles.itemActions}>
+              <Pressable
+                accessibilityLabel="Save child name"
+                accessibilityRole="button"
+                onPress={handleSaveRenameChild}
+                style={styles.addButton}
+              >
+                <Text style={styles.addButtonText}>Save Name</Text>
+              </Pressable>
+              <Pressable
+                accessibilityLabel="Cancel renaming child"
+                accessibilityRole="button"
+                onPress={() => {
+                  setRenamingChildId(null);
+                  setRenamingChildName('');
+                }}
+                style={styles.cancelButton}
+              >
+                <Text style={styles.cancelButtonText}>Cancel</Text>
+              </Pressable>
+            </View>
+          </View>
+        ) : null}
       </View>
 
       <View style={styles.form}>
+        {children.length > 1 ? (
+          <View style={styles.presetGroup}>
+            <Text style={styles.presetLabel}>Which child</Text>
+            <View style={styles.presetRow}>
+              {children.map((child) => {
+                const isSelected = activeFormChildId === child.id;
+
+                return (
+                  <Pressable
+                    accessibilityLabel={`Assign schedule to ${child.name}`}
+                    accessibilityRole="button"
+                    key={child.id}
+                    onPress={() => setSelectedFormChildId(child.id)}
+                    style={[styles.presetButton, isSelected && styles.presetButtonActive]}
+                  >
+                    <Text
+                      style={[
+                        styles.presetButtonText,
+                        isSelected && styles.presetButtonTextActive
+                      ]}
+                    >
+                      {child.name}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+        ) : null}
         <TextInput
           accessibilityLabel="Schedule title"
           onChangeText={setTitle}
@@ -227,7 +506,7 @@ export function KidScreen() {
           <View key={item.id} style={styles.scheduleCard}>
             <View style={styles.cardHeader}>
               <View style={styles.categoryTag}>
-                <Text style={styles.categoryTagText}>Kid</Text>
+                <Text style={styles.categoryTagText}>{getScheduleTagLabel(item)}</Text>
               </View>
               {item.recurring ? <Text style={styles.recurringBadge}>Recurring</Text> : null}
             </View>
@@ -303,6 +582,63 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '700'
+  },
+  addChildChip: {
+    alignItems: 'center',
+    backgroundColor: '#FFF5F2',
+    borderColor: LIFE_AREA_COLORS.kid,
+    borderRadius: 6,
+    borderStyle: 'dashed',
+    borderWidth: 1,
+    justifyContent: 'center',
+    minHeight: 44,
+    paddingHorizontal: 12,
+    paddingVertical: 9
+  },
+  addChildChipText: {
+    color: LIFE_AREA_COLORS.kid,
+    fontSize: 13,
+    fontWeight: '700'
+  },
+  childManageButton: {
+    justifyContent: 'center',
+    minHeight: 44,
+    paddingHorizontal: 8,
+    paddingVertical: 6
+  },
+  childManageRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 12
+  },
+  childManageText: {
+    color: SURFACE_COLORS.muted,
+    fontSize: 13,
+    fontWeight: '700',
+    textDecorationLine: 'underline'
+  },
+  childRemoveButton: {
+    justifyContent: 'center',
+    minHeight: 44,
+    paddingHorizontal: 8,
+    paddingVertical: 6
+  },
+  childRemoveText: {
+    color: '#B42318',
+    fontSize: 13,
+    fontWeight: '700',
+    textDecorationLine: 'underline'
+  },
+  childrenBar: {
+    gap: 10
+  },
+  inlineChildForm: {
+    backgroundColor: SURFACE_COLORS.card,
+    borderColor: SURFACE_COLORS.border,
+    borderRadius: 8,
+    borderWidth: 1,
+    gap: 10,
+    padding: 12
   },
   cancelButton: {
     alignItems: 'center',

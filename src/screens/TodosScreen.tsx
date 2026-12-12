@@ -44,6 +44,7 @@ export function TodosScreen() {
   const { addTask, deleteTask, tasks, toggleTaskDone, updateTask } = useAppState();
   const [title, setTitle] = useState('');
   const [dueDate, setDueDate] = useState('');
+  const [assignedTo, setAssignedTo] = useState('');
   const [selectedLifeArea, setSelectedLifeArea] = useState<TaskLifeArea>('work');
   const [editingTaskId, setEditingTaskId] = useState<string | null>(null);
   const [confirmingDeleteTaskId, setConfirmingDeleteTaskId] = useState<string | null>(null);
@@ -55,6 +56,7 @@ export function TodosScreen() {
   const resetForm = () => {
     setTitle('');
     setDueDate('');
+    setAssignedTo('');
     setSelectedLifeArea('work');
     setEditingTaskId(null);
     setConfirmingDeleteTaskId(null);
@@ -63,6 +65,7 @@ export function TodosScreen() {
   const handleSubmitTask = () => {
     const trimmedTitle = title.trim();
     const trimmedDueDate = dueDate.trim();
+    const trimmedAssignedTo = assignedTo.trim();
 
     if (!trimmedTitle) {
       return;
@@ -71,7 +74,8 @@ export function TodosScreen() {
     const taskInput = {
       title: trimmedTitle,
       lifeArea: selectedLifeArea,
-      dueDate: trimmedDueDate || undefined
+      dueDate: trimmedDueDate || undefined,
+      assignedTo: trimmedAssignedTo || undefined
     };
 
     if (editingTaskId) {
@@ -87,6 +91,7 @@ export function TodosScreen() {
     setEditingTaskId(task.id);
     setTitle(task.title);
     setDueDate(task.dueDate ?? '');
+    setAssignedTo(task.assignedTo ?? '');
     setSelectedLifeArea(task.lifeArea);
     setConfirmingDeleteTaskId(null);
   };
@@ -202,6 +207,54 @@ export function TodosScreen() {
           </View>
         </View>
 
+        <View style={styles.presetGroup}>
+          <Text style={styles.presetLabel}>Who handles this</Text>
+          <View style={styles.presetRow}>
+            <Pressable
+              accessibilityLabel="Assign task to me"
+              accessibilityRole="button"
+              onPress={() => setAssignedTo('')}
+              style={[styles.presetButton, !assignedTo && styles.presetButtonActive]}
+            >
+              <Text
+                style={[styles.presetButtonText, !assignedTo && styles.presetButtonTextActive]}
+              >
+                Me
+              </Text>
+            </Pressable>
+            <Pressable
+              accessibilityLabel="Assign task to partner"
+              accessibilityRole="button"
+              onPress={() => setAssignedTo('Partner')}
+              style={[
+                styles.presetButton,
+                assignedTo === 'Partner' && styles.presetButtonActive
+              ]}
+            >
+              <Text
+                style={[
+                  styles.presetButtonText,
+                  assignedTo === 'Partner' && styles.presetButtonTextActive
+                ]}
+              >
+                Partner
+              </Text>
+            </Pressable>
+            {assignedTo && assignedTo !== 'Partner' ? (
+              <Pressable
+                accessibilityLabel={`Assigned to ${assignedTo}`}
+                accessibilityRole="button"
+                onPress={() => setAssignedTo(assignedTo)}
+                style={[styles.presetButton, styles.presetButtonActive]}
+              >
+                <Text style={[styles.presetButtonText, styles.presetButtonTextActive]}>
+                  {assignedTo}
+                </Text>
+              </Pressable>
+            ) : null}
+          </View>
+        </View>
+
         <Pressable
           accessibilityRole="button"
           onPress={handleSubmitTask}
@@ -249,13 +302,20 @@ export function TodosScreen() {
               </Pressable>
 
               <View style={styles.taskBody}>
-                <View
-                  style={[
-                    styles.taskTag,
-                    { backgroundColor: TASK_LIFE_AREA_COLORS[task.lifeArea] }
-                  ]}
-                >
-                  <Text style={styles.taskTagText}>{TASK_LIFE_AREA_LABELS[task.lifeArea]}</Text>
+                <View style={styles.taskTagRow}>
+                  <View
+                    style={[
+                      styles.taskTag,
+                      { backgroundColor: TASK_LIFE_AREA_COLORS[task.lifeArea] }
+                    ]}
+                  >
+                    <Text style={styles.taskTagText}>{TASK_LIFE_AREA_LABELS[task.lifeArea]}</Text>
+                  </View>
+                  {task.assignedTo ? (
+                    <View style={styles.assigneeTag}>
+                      <Text style={styles.assigneeTagText}>For {task.assignedTo}</Text>
+                    </View>
+                  ) : null}
                 </View>
                 <Text style={[styles.taskTitle, task.isDone && styles.taskTitleDone]}>
                   {task.title}
@@ -526,6 +586,25 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     flexDirection: 'row',
     gap: 12
+  },
+  assigneeTag: {
+    alignSelf: 'flex-start',
+    backgroundColor: '#E7F5F4',
+    borderColor: '#A8DAD8',
+    borderRadius: 5,
+    borderWidth: 1,
+    paddingHorizontal: 8,
+    paddingVertical: 3
+  },
+  assigneeTagText: {
+    color: '#0F6F76',
+    fontSize: 11,
+    fontWeight: '700'
+  },
+  taskTagRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6
   },
   taskTag: {
     alignSelf: 'flex-start',

@@ -27,6 +27,9 @@ describe('date and time utilities', () => {
     expect(classifyDueDate('2026-08-02', today)).toBe('today');
     expect(classifyDueDate('2026-08-03', today)).toBe('future');
     expect(classifyDueDate('Tonight', today)).toBe('today');
+    expect(classifyDueDate('January', today)).toBe('future');
+    expect(classifyDueDate('Next month', today)).toBe('future');
+    expect(classifyDueDate('January 2025', today)).toBe('overdue');
   });
 
   it('uses a stable fallback for unparseable sort times', () => {
