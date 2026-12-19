@@ -72,3 +72,4 @@
 | 2026-12-19 | Produced `remotemom-brain-dump-reel` in ContentSkills and updated `landing/index.html` + `landing/styles.css` with 1-Tap Brain Dump, Multi-Child (2+ kids), and Founding Family ($29/yr) waitlist positioning. |
 | 2026-12-19 | Exported RemoteMom as a live mobile Web App / PWA (`landing/app/` with `manifest.json`, `icon.svg`, `build:web` script) and linked `Try RemoteMom Live (Free)` from `landing/index.html`. |
 | 2026-12-19 | Published RemoteMom Founding Family ($29/yr) checkout on Payhip (`https://payhip.com/b/1r48K`) with branded 1-page Welcome Guide PDF, wired checkout button into `landing/index.html`, and updated launch captions/DM scripts. |
+| 2026-12-19 | Redesigned `landing/index.html` with a warm cream & organic sage editorial design (`landing/editorial.css`), real app screen strip, founder story section, 4-step How It Works, and a centered single-card `#pricing` Founding Family offer. |
