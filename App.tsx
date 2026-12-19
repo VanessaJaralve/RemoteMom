@@ -46,8 +46,29 @@ const TAB_COLORS: Record<keyof RootTabParamList, string> = {
   More: LIFE_AREA_COLORS.work
 };
 
+const VALID_TABS: ReadonlyArray<keyof RootTabParamList> = [
+  'Today',
+  'Health',
+  'Kid',
+  'Grocery',
+  'To-Dos',
+  'More'
+];
+
+function getInitialWebTab(): keyof RootTabParamList {
+  if (Platform.OS !== 'web' || typeof window === 'undefined') {
+    return 'Today';
+  }
+  const requested = new URLSearchParams(window.location.search).get('tab');
+  if (requested && VALID_TABS.includes(requested as keyof RootTabParamList)) {
+    return requested as keyof RootTabParamList;
+  }
+  return 'Today';
+}
+
 export default function App() {
   const isWeb = Platform.OS === 'web';
+  const initialRouteName = getInitialWebTab();
 
   return (
     <View style={isWeb ? styles.webOuter : styles.nativeOuter}>
@@ -55,7 +76,7 @@ export default function App() {
         <AppStateProvider>
           <NavigationContainer>
             <Tab.Navigator
-              initialRouteName="Today"
+              initialRouteName={initialRouteName}
               screenOptions={({ route }) => ({
                 headerStyle: {
                   backgroundColor: SURFACE_COLORS.card,
