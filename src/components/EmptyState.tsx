@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { SURFACE_COLORS } from '../constants/colors';
+import { BRAND_COLORS, BRAND_FONTS, SURFACE_COLORS } from '../constants/colors';
 
 type EmptyStateProps = {
   message: string;
@@ -21,20 +21,22 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: SURFACE_COLORS.card,
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 8,
+    borderRadius: 14,
     borderWidth: 1,
     gap: 6,
-    padding: 14
+    padding: 15
   },
   detail: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 14,
     lineHeight: 20
   },
   message: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: '600',
     lineHeight: 22
   }
 });

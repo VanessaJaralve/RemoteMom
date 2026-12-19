@@ -1,7 +1,12 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { LIFE_AREA_COLORS, SURFACE_COLORS } from '../constants/colors';
+import {
+  BRAND_COLORS,
+  BRAND_FONTS,
+  LIFE_AREA_COLORS,
+  SURFACE_COLORS
+} from '../constants/colors';
 
 type LifeArea = keyof typeof LIFE_AREA_COLORS;
 
@@ -46,26 +51,29 @@ const styles = StyleSheet.create({
   },
   description: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 16,
     lineHeight: 24
   },
   tag: {
     alignSelf: 'flex-start',
-    borderRadius: 6,
-    paddingHorizontal: 10,
+    borderRadius: 999,
+    paddingHorizontal: 11,
     paddingVertical: 5
   },
   tagText: {
-    color: '#FFFFFF',
+    color: BRAND_COLORS.cream,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 12,
-    fontWeight: '700',
-    letterSpacing: 0,
+    fontWeight: '600',
+    letterSpacing: 0.6,
     textTransform: 'uppercase'
   },
   title: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 28,
-    fontWeight: '700',
-    letterSpacing: 0
+    fontWeight: '600',
+    letterSpacing: -0.3
   }
 });

@@ -9,7 +9,12 @@ import {
 } from 'react-native';
 
 import { EmptyState } from '../components/EmptyState';
-import { LIFE_AREA_COLORS, SURFACE_COLORS } from '../constants/colors';
+import {
+  BRAND_COLORS,
+  BRAND_FONTS,
+  LIFE_AREA_COLORS,
+  SURFACE_COLORS
+} from '../constants/colors';
 import type { Medicine } from '../models/Medicine';
 import { useAppState } from '../state/AppState';
 import { findMedicineDoseLog } from '../utils/medicineDoseLogs';
@@ -348,32 +353,34 @@ export function HealthScreen() {
 const styles = StyleSheet.create({
   addButton: {
     alignItems: 'center',
-    backgroundColor: LIFE_AREA_COLORS.health,
-    borderRadius: 6,
+    backgroundColor: BRAND_COLORS.forest,
+    borderRadius: 999,
     minHeight: 44,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     paddingVertical: 12,
     justifyContent: 'center'
   },
   addButtonText: {
-    color: '#FFFFFF',
+    color: BRAND_COLORS.cream,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 16,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   cancelButton: {
     alignItems: 'center',
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 6,
+    borderRadius: 999,
     borderWidth: 1,
     minHeight: 44,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     paddingVertical: 12,
     justifyContent: 'center'
   },
   cancelButtonText: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 16,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   cardHeader: {
     alignItems: 'center',
@@ -388,8 +395,8 @@ const styles = StyleSheet.create({
   },
   deleteButton: {
     alignItems: 'center',
-    borderColor: '#B42318',
-    borderRadius: 6,
+    borderColor: BRAND_COLORS.rust,
+    borderRadius: 999,
     borderWidth: 1,
     flex: 1,
     minHeight: 44,
@@ -398,9 +405,10 @@ const styles = StyleSheet.create({
     paddingVertical: 10
   },
   deleteButtonText: {
-    color: '#B42318',
+    color: BRAND_COLORS.rust,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 13,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   content: {
     gap: 18,
@@ -409,6 +417,7 @@ const styles = StyleSheet.create({
   },
   dosage: {
     color: SURFACE_COLORS.text,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 15,
     fontWeight: '700'
   },
@@ -417,42 +426,45 @@ const styles = StyleSheet.create({
   },
   doseRow: {
     alignItems: 'flex-start',
-    backgroundColor: '#F7FBFA',
-    borderColor: '#D8EDEB',
-    borderRadius: 6,
+    backgroundColor: BRAND_COLORS.sageTint,
+    borderColor: BRAND_COLORS.sageBorder,
+    borderRadius: 10,
     borderWidth: 1,
     gap: 8,
-    padding: 10
+    padding: 11
   },
   doseStatus: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 14,
     fontWeight: '600'
   },
   eyebrow: {
-    color: LIFE_AREA_COLORS.health,
-    fontSize: 13,
-    fontWeight: '700',
-    letterSpacing: 0,
+    color: BRAND_COLORS.rust,
+    fontFamily: BRAND_FONTS.heading,
+    fontSize: 12,
+    fontWeight: '600',
+    letterSpacing: 2,
     textTransform: 'uppercase'
   },
   form: {
     backgroundColor: SURFACE_COLORS.card,
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 8,
+    borderRadius: 14,
     borderWidth: 1,
     gap: 12,
-    padding: 14
+    padding: 15
   },
   header: {
     gap: 6
   },
   input: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: SURFACE_COLORS.input,
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 6,
+    borderRadius: 10,
     borderWidth: 1,
     color: SURFACE_COLORS.text,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 16,
     paddingHorizontal: 12,
     paddingVertical: 12
@@ -465,18 +477,19 @@ const styles = StyleSheet.create({
   medicineCard: {
     backgroundColor: SURFACE_COLORS.card,
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 8,
+    borderRadius: 14,
     borderWidth: 1,
     gap: 9,
-    padding: 14
+    padding: 15
   },
   medicineList: {
     gap: 10
   },
   medicineName: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 17,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   peopleRow: {
     flexDirection: 'row',
@@ -485,13 +498,13 @@ const styles = StyleSheet.create({
   },
   presetButton: {
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: SURFACE_COLORS.input,
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 6,
+    borderRadius: 999,
     borderWidth: 1,
     justifyContent: 'center',
     minHeight: 44,
-    paddingHorizontal: 12,
+    paddingHorizontal: 14,
     paddingVertical: 9
   },
   presetButtonActive: {
@@ -500,19 +513,21 @@ const styles = StyleSheet.create({
   },
   presetButtonText: {
     color: SURFACE_COLORS.text,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 13,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   presetButtonTextActive: {
-    color: '#FFFFFF'
+    color: BRAND_COLORS.cream
   },
   presetGroup: {
     gap: 8
   },
   presetLabel: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 13,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   presetRow: {
     flexDirection: 'row',
@@ -521,8 +536,8 @@ const styles = StyleSheet.create({
   },
   secondaryButton: {
     alignItems: 'center',
-    borderColor: SURFACE_COLORS.muted,
-    borderRadius: 6,
+    borderColor: BRAND_COLORS.forest,
+    borderRadius: 999,
     borderWidth: 1,
     flex: 1,
     minHeight: 44,
@@ -531,92 +546,104 @@ const styles = StyleSheet.create({
     paddingVertical: 10
   },
   secondaryButtonText: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 13,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   personPill: {
-    backgroundColor: LIFE_AREA_COLORS.health,
-    borderRadius: 6,
-    paddingHorizontal: 10,
+    backgroundColor: BRAND_COLORS.sage,
+    borderRadius: 999,
+    paddingHorizontal: 12,
     paddingVertical: 6
   },
   personPillText: {
-    color: '#FFFFFF',
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 13,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   personTag: {
     alignSelf: 'flex-start',
     backgroundColor: LIFE_AREA_COLORS.health,
-    borderRadius: 5,
-    paddingHorizontal: 8,
+    borderRadius: 999,
+    paddingHorizontal: 10,
     paddingVertical: 3
   },
   personTagText: {
-    color: '#FFFFFF',
+    color: BRAND_COLORS.cream,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 11,
-    fontWeight: '700',
-    letterSpacing: 0,
+    fontWeight: '600',
+    letterSpacing: 0.5,
     textTransform: 'uppercase'
   },
   refillText: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 13,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   reminderText: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 13,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   safetyNote: {
-    backgroundColor: '#FFF8E5',
-    borderColor: '#E7D08A',
-    borderRadius: 8,
+    backgroundColor: BRAND_COLORS.rustTint,
+    borderColor: BRAND_COLORS.rustBorder,
+    borderRadius: 14,
     borderWidth: 1,
     gap: 5,
-    padding: 14
+    padding: 15
   },
   safetyText: {
-    color: SURFACE_COLORS.muted,
+    color: SURFACE_COLORS.text,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 13,
     lineHeight: 19
   },
   safetyTitle: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.rust,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 15,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   summary: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 15
   },
   takenButton: {
     alignItems: 'center',
     alignSelf: 'flex-start',
-    borderColor: LIFE_AREA_COLORS.health,
-    borderRadius: 6,
+    backgroundColor: SURFACE_COLORS.card,
+    borderColor: BRAND_COLORS.forest,
+    borderRadius: 999,
     borderWidth: 1,
     minHeight: 44,
     justifyContent: 'center',
-    paddingHorizontal: 12,
+    paddingHorizontal: 14,
     paddingVertical: 9
   },
   takenButtonText: {
-    color: LIFE_AREA_COLORS.health,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 14,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   times: {
     color: LIFE_AREA_COLORS.health,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 14,
     fontWeight: '700'
   },
   title: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 28,
-    fontWeight: '700',
-    letterSpacing: 0
+    fontWeight: '600',
+    letterSpacing: -0.3
   }
 });

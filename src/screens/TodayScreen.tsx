@@ -3,7 +3,12 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { BrainDumpModal } from '../components/BrainDumpModal';
 import { EmptyState } from '../components/EmptyState';
-import { LIFE_AREA_COLORS, SURFACE_COLORS } from '../constants/colors';
+import {
+  BRAND_COLORS,
+  BRAND_FONTS,
+  LIFE_AREA_COLORS,
+  SURFACE_COLORS
+} from '../constants/colors';
 import type { Child } from '../models/Child';
 import type { GroceryItem } from '../models/GroceryItem';
 import type { Medicine } from '../models/Medicine';
@@ -285,11 +290,12 @@ export function TodayScreen() {
       style={styles.container}
     >
       <View style={styles.brandPanel}>
-        <View style={styles.brandMark}>
-          <Text style={styles.brandMarkText}>R</Text>
-        </View>
+        <View style={styles.brandAccentBar} />
         <View style={styles.brandCopy}>
-          <Text style={styles.brandName}>RemoteMom</Text>
+          <View style={styles.brandWordmarkRow}>
+            <Text style={styles.brandName}>RemoteMom</Text>
+            <Text style={styles.brandSublabel}>DAILY APP</Text>
+          </View>
           <Text style={styles.brandPromise}>
             Manage the day without carrying it all in your head.
           </Text>
@@ -470,22 +476,23 @@ const styles = StyleSheet.create({
   actionButton: {
     alignItems: 'center',
     alignSelf: 'flex-start',
-    backgroundColor: '#E7F5F4',
-    borderColor: '#A8DAD8',
-    borderRadius: 8,
+    backgroundColor: BRAND_COLORS.sageTint,
+    borderColor: BRAND_COLORS.sageBorder,
+    borderRadius: 999,
     borderWidth: 1,
     minHeight: 44,
     justifyContent: 'center',
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     paddingVertical: 10
   },
   actionButtonPressed: {
     opacity: 0.72
   },
   actionButtonText: {
-    color: '#0F6F76',
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 13,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   areaLegend: {
     flexDirection: 'row',
@@ -493,31 +500,33 @@ const styles = StyleSheet.create({
     gap: 8
   },
   brainDumpBanner: {
-    backgroundColor: '#E7F5F4',
-    borderColor: '#A8DAD8',
-    borderRadius: 8,
+    backgroundColor: BRAND_COLORS.sageTint,
+    borderColor: BRAND_COLORS.sageBorder,
+    borderRadius: 12,
     borderWidth: 1,
     paddingHorizontal: 14,
     paddingVertical: 10
   },
   brainDumpBannerText: {
-    color: '#0F6F76',
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 14,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   brainDumpButton: {
     alignItems: 'center',
-    backgroundColor: LIFE_AREA_COLORS.work,
-    borderRadius: 8,
+    backgroundColor: BRAND_COLORS.forest,
+    borderRadius: 999,
     justifyContent: 'center',
     minHeight: 44,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     paddingVertical: 10
   },
   brainDumpButtonText: {
-    color: '#FFFFFF',
+    color: BRAND_COLORS.cream,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 14,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   brainDumpCopy: {
     flex: 1,
@@ -525,62 +534,72 @@ const styles = StyleSheet.create({
   },
   brainDumpPanel: {
     alignItems: 'center',
-    backgroundColor: '#E7F5F4',
-    borderColor: '#BFE3E0',
-    borderRadius: 8,
+    backgroundColor: BRAND_COLORS.sageTint,
+    borderColor: BRAND_COLORS.sage,
+    borderRadius: 14,
     borderWidth: 1,
     flexDirection: 'row',
     gap: 12,
-    padding: 14
+    padding: 15
   },
   brainDumpText: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 13,
-    lineHeight: 18
+    lineHeight: 19
   },
   brainDumpTitle: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 16,
-    fontWeight: '700'
+    fontWeight: '600'
+  },
+  brandAccentBar: {
+    backgroundColor: BRAND_COLORS.terracotta,
+    borderRadius: 999,
+    height: 3,
+    marginBottom: 8,
+    width: 40
   },
   brandCopy: {
-    flex: 1,
-    gap: 3
-  },
-  brandMark: {
-    alignItems: 'center',
-    backgroundColor: LIFE_AREA_COLORS.work,
-    borderRadius: 8,
-    height: 46,
-    justifyContent: 'center',
-    width: 46
-  },
-  brandMarkText: {
-    color: '#FFFFFF',
-    fontSize: 24,
-    fontWeight: '800',
-    lineHeight: 28
+    gap: 4
   },
   brandName: {
-    color: SURFACE_COLORS.text,
-    fontSize: 19,
-    fontWeight: '800',
-    letterSpacing: 0
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.script,
+    fontSize: 32,
+    fontWeight: '400',
+    letterSpacing: 0,
+    lineHeight: 36
   },
   brandPanel: {
-    alignItems: 'center',
     backgroundColor: SURFACE_COLORS.card,
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 8,
+    borderRadius: 16,
     borderWidth: 1,
-    flexDirection: 'row',
-    gap: 12,
-    padding: 14
+    paddingHorizontal: 16,
+    paddingVertical: 14
   },
   brandPromise: {
-    color: SURFACE_COLORS.muted,
+    color: BRAND_COLORS.rust,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 14,
+    fontWeight: '600',
     lineHeight: 20
+  },
+  brandSublabel: {
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
+    fontSize: 10,
+    fontWeight: '600',
+    letterSpacing: 2.2,
+    textTransform: 'uppercase'
+  },
+  brandWordmarkRow: {
+    alignItems: 'baseline',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10
   },
   cardHeader: {
     alignItems: 'center',
@@ -600,14 +619,16 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 14,
     lineHeight: 20
   },
   eyebrow: {
-    color: LIFE_AREA_COLORS.work,
-    fontSize: 13,
-    fontWeight: '700',
-    letterSpacing: 0,
+    color: BRAND_COLORS.rust,
+    fontFamily: BRAND_FONTS.heading,
+    fontSize: 12,
+    fontWeight: '600',
+    letterSpacing: 2,
     textTransform: 'uppercase'
   },
   focusCopy: {
@@ -616,22 +637,23 @@ const styles = StyleSheet.create({
   },
   focusIcon: {
     alignItems: 'center',
-    backgroundColor: '#E7F5F4',
-    borderRadius: 8,
+    backgroundColor: BRAND_COLORS.sage,
+    borderRadius: 12,
     height: 44,
     justifyContent: 'center',
     width: 44
   },
   focusIconText: {
-    color: '#0F8A94',
-    fontSize: 24,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
+    fontSize: 22,
     fontWeight: '700'
   },
   focusPanel: {
     alignItems: 'center',
     backgroundColor: SURFACE_COLORS.card,
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 8,
+    borderRadius: 14,
     borderWidth: 1,
     flexDirection: 'row',
     gap: 12,
@@ -639,38 +661,42 @@ const styles = StyleSheet.create({
   },
   focusText: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 14,
     lineHeight: 20
   },
   focusTitle: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 16,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   header: {
     gap: 6
   },
   itemDetail: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 14,
     lineHeight: 20
   },
   itemTitle: {
     color: SURFACE_COLORS.text,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: '600',
     lineHeight: 22
   },
   legendItem: {
     alignItems: 'center',
     backgroundColor: SURFACE_COLORS.card,
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 8,
+    borderRadius: 999,
     borderWidth: 1,
     flexDirection: 'row',
     gap: 6,
-    paddingHorizontal: 10,
-    paddingVertical: 8
+    paddingHorizontal: 12,
+    paddingVertical: 7
   },
   legendSwatch: {
     borderRadius: 5,
@@ -679,44 +705,48 @@ const styles = StyleSheet.create({
   },
   legendText: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 12,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   lifeAreaTag: {
     alignSelf: 'flex-start',
-    borderRadius: 5,
-    paddingHorizontal: 8,
+    borderRadius: 999,
+    paddingHorizontal: 10,
     paddingVertical: 3
   },
   lifeAreaTagText: {
-    color: '#FFFFFF',
+    color: BRAND_COLORS.cream,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 11,
-    fontWeight: '700',
-    letterSpacing: 0,
+    fontWeight: '600',
+    letterSpacing: 0.6,
     textTransform: 'uppercase'
   },
   nextUpText: {
-    color: '#0F8A94'
+    color: BRAND_COLORS.forest
   },
   overdueBadge: {
-    backgroundColor: '#FFF2DE',
-    color: '#B85518'
+    backgroundColor: BRAND_COLORS.rustTint,
+    color: BRAND_COLORS.rust
   },
   overdueText: {
-    color: '#C46A16'
+    color: BRAND_COLORS.rust
   },
   priorityBadge: {
-    backgroundColor: '#EFECE6',
-    borderRadius: 5,
-    color: SURFACE_COLORS.muted,
+    backgroundColor: BRAND_COLORS.sageTint,
+    borderRadius: 999,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: '600',
     overflow: 'hidden',
-    paddingHorizontal: 8,
+    paddingHorizontal: 10,
     paddingVertical: 3,
     textTransform: 'capitalize'
   },
   priorityCount: {
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 24,
     fontWeight: '700',
     lineHeight: 28
@@ -733,14 +763,15 @@ const styles = StyleSheet.create({
   },
   priorityLabel: {
     color: SURFACE_COLORS.muted,
-    fontSize: 13,
-    fontWeight: '700'
+    fontFamily: BRAND_FONTS.heading,
+    fontSize: 12,
+    fontWeight: '600'
   },
   priorityStrip: {
     alignItems: 'center',
     backgroundColor: SURFACE_COLORS.card,
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 8,
+    borderRadius: 14,
     borderWidth: 1,
     flexDirection: 'row',
     paddingHorizontal: 10,
@@ -754,16 +785,19 @@ const styles = StyleSheet.create({
   },
   sectionTime: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 13,
     fontWeight: '600'
   },
   sectionTitle: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 18,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   summary: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 15,
     lineHeight: 21
   },
@@ -773,7 +807,7 @@ const styles = StyleSheet.create({
   timelineCard: {
     backgroundColor: SURFACE_COLORS.card,
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 8,
+    borderRadius: 14,
     borderWidth: 1,
     flex: 1,
     gap: 8,
@@ -794,25 +828,27 @@ const styles = StyleSheet.create({
     gap: 10
   },
   timelineTime: {
-    color: SURFACE_COLORS.text,
-    fontSize: 14,
-    fontWeight: '700',
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
+    fontSize: 13,
+    fontWeight: '600',
     lineHeight: 20,
     paddingTop: 13,
     width: 58
   },
   title: {
-    color: SURFACE_COLORS.text,
-    fontSize: 30,
-    fontWeight: '700',
-    letterSpacing: 0,
-    lineHeight: 36
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
+    fontSize: 28,
+    fontWeight: '600',
+    letterSpacing: -0.3,
+    lineHeight: 34
   },
   urgentBadge: {
-    backgroundColor: '#FDE9E4',
-    color: LIFE_AREA_COLORS.kid
+    backgroundColor: BRAND_COLORS.rustTint,
+    color: BRAND_COLORS.rust
   },
   urgentText: {
-    color: LIFE_AREA_COLORS.kid
+    color: BRAND_COLORS.rust
   }
 });
