@@ -42,6 +42,10 @@ describe('RemoteMom landing page', () => {
     expect(html).toContain('Built for 2+ kids');
     expect(html).toContain('Founding Family: $29/year');
     expect(html).toContain('Reserve Founding Family spot');
+    expect(html).toContain('Try RemoteMom Live (Free)');
+    expect(html).toContain('href="/app/"');
+    expect(existsSync(join(landingDir, 'app', 'index.html'))).toBe(true);
+    expect(existsSync(join(landingDir, 'app', 'manifest.json'))).toBe(true);
     expect(html).toContain('Join the waitlist');
     expect(html).toContain('name="name"');
     expect(html).toContain('name="email"');

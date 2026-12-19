@@ -35,6 +35,7 @@
 
 - [x] Produce demo Reel (`remotemom-brain-dump-reel` in ContentSkills Collage style featuring founder portrait, 1-Tap Brain Dump, 2 Kids, and Partner Sync preview)
 - [x] Update live landing page (`landing/index.html`) to match 1-Tap Brain Dump, Multi-Child (2+ kids), and Founding Family ($29/yr) waitlist positioning
+- [x] Export RemoteMom as a live mobile Web App / PWA at `/app/` (`landing/app/`) linked from the landing page ($0 hosting on Vercel)
 - [ ] Post the demo clip on Instagram Reels / TikTok / Facebook mom groups linking to `https://remote-mom.vercel.app/#waitlist`
 - [ ] Follow up with validation respondents who marked `yes` / `maybe` for interviews
 - [ ] Confirm target launch price (**$4.99/mo** or **$39/yr** household plan)
@@ -68,3 +69,4 @@
 | 2026-12-11 | Implemented Phase 1 on `feat/multi-child-voice-brain-dump`: Multi-Child support, optional task partner tags (`assignedTo`), 1-Tap Voice Brain Dump UI + local parser + Gemini Interactions API route (`api/brain-dump.js`). Verified `tsc --noEmit` and 37/37 Jest suites (457 tests) pass. |
 | 2026-12-12 | Phone-tested in Expo Go (`async-storage@2.2.0`), fixed month/full-date parsing, added `Coming up later` section, explicit tab destination labels, and inline tag + due-date editing on Brain Dump cards (37/37 suites, 459/459 tests passing). Phase 1 complete! |
 | 2026-12-19 | Produced `remotemom-brain-dump-reel` in ContentSkills and updated `landing/index.html` + `landing/styles.css` with 1-Tap Brain Dump, Multi-Child (2+ kids), and Founding Family ($29/yr) waitlist positioning. |
+| 2026-12-19 | Exported RemoteMom as a live mobile Web App / PWA (`landing/app/` with `manifest.json`, `icon.svg`, `build:web` script) and linked `Try RemoteMom Live (Free)` from `landing/index.html`. |

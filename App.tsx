@@ -1,7 +1,7 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { Text } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 
 import { LIFE_AREA_COLORS, SURFACE_COLORS } from './src/constants/colors';
 import { GroceryScreen } from './src/screens/GroceryScreen';
@@ -42,44 +42,70 @@ const TAB_COLORS: Record<keyof RootTabParamList, string> = {
 };
 
 export default function App() {
+  const isWeb = Platform.OS === 'web';
+
   return (
-    <AppStateProvider>
-      <NavigationContainer>
-        <Tab.Navigator
-          initialRouteName="Today"
-          screenOptions={({ route }) => ({
-            headerStyle: {
-              backgroundColor: SURFACE_COLORS.card
-            },
-            headerTitleStyle: {
-              color: SURFACE_COLORS.text,
-              fontWeight: '700'
-            },
-            tabBarActiveTintColor: TAB_COLORS[route.name],
-            tabBarInactiveTintColor: SURFACE_COLORS.muted,
-            tabBarStyle: {
-              backgroundColor: SURFACE_COLORS.card,
-              borderTopColor: SURFACE_COLORS.border
-            },
-            tabBarIcon: ({ color }) => (
-              <Text
-                accessibilityElementsHidden
-                importantForAccessibility="no"
-                style={{ color, fontSize: 16, fontWeight: '700' }}
-              >
-                {TAB_ICON_LABELS[route.name]}
-              </Text>
-            )
-          })}
-        >
-          <Tab.Screen component={TodayScreen} name="Today" />
-          <Tab.Screen component={HealthScreen} name="Health" />
-          <Tab.Screen component={KidScreen} name="Kid" />
-          <Tab.Screen component={GroceryScreen} name="Grocery" />
-          <Tab.Screen component={TodosScreen} name="To-Dos" />
-          <Tab.Screen component={MoreScreen} name="More" />
-        </Tab.Navigator>
-      </NavigationContainer>
-    </AppStateProvider>
+    <View style={isWeb ? styles.webOuter : styles.nativeOuter}>
+      <View style={isWeb ? styles.webShell : styles.nativeOuter}>
+        <AppStateProvider>
+          <NavigationContainer>
+            <Tab.Navigator
+              initialRouteName="Today"
+              screenOptions={({ route }) => ({
+                headerStyle: {
+                  backgroundColor: SURFACE_COLORS.card
+                },
+                headerTitleStyle: {
+                  color: SURFACE_COLORS.text,
+                  fontWeight: '700'
+                },
+                tabBarActiveTintColor: TAB_COLORS[route.name],
+                tabBarInactiveTintColor: SURFACE_COLORS.muted,
+                tabBarStyle: {
+                  backgroundColor: SURFACE_COLORS.card,
+                  borderTopColor: SURFACE_COLORS.border
+                },
+                tabBarIcon: ({ color }) => (
+                  <Text
+                    accessibilityElementsHidden
+                    importantForAccessibility="no"
+                    style={{ color, fontSize: 16, fontWeight: '700' }}
+                  >
+                    {TAB_ICON_LABELS[route.name]}
+                  </Text>
+                )
+              })}
+            >
+              <Tab.Screen component={TodayScreen} name="Today" />
+              <Tab.Screen component={HealthScreen} name="Health" />
+              <Tab.Screen component={KidScreen} name="Kid" />
+              <Tab.Screen component={GroceryScreen} name="Grocery" />
+              <Tab.Screen component={TodosScreen} name="To-Dos" />
+              <Tab.Screen component={MoreScreen} name="More" />
+            </Tab.Navigator>
+          </NavigationContainer>
+        </AppStateProvider>
+      </View>
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  nativeOuter: {
+    flex: 1
+  },
+  webOuter: {
+    backgroundColor: '#EFECE6',
+    flex: 1,
+    alignItems: 'center'
+  },
+  webShell: {
+    backgroundColor: SURFACE_COLORS.background,
+    flex: 1,
+    maxWidth: 480,
+    width: '100%',
+    borderLeftWidth: 1,
+    borderRightWidth: 1,
+    borderColor: SURFACE_COLORS.border
+  }
+});
