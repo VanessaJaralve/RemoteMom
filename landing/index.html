@@ -7,307 +7,589 @@
       name="description"
       content="RemoteMom is a calm daily command center for remote working moms—with 1-Tap Brain Dump, multi-child schedules, groceries, medicine tracking, and Partner Sync coming next."
     />
-    <title>RemoteMom | Waitlist</title>
-    <link rel="stylesheet" href="./styles.css" />
+    <title>RemoteMom | Calm Daily Command Center for Remote Working Moms</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./editorial.css" />
   </head>
   <body>
-    <header class="site-header" aria-label="RemoteMom waitlist">
-      <a class="brand" href="#top" aria-label="RemoteMom home">RemoteMom</a>
-      <nav class="nav" aria-label="Page sections">
-        <a href="#preview">Preview</a>
-        <a href="#fit">Features</a>
-        <a href="#tiers">Pricing</a>
-        <a href="#validation">Validate</a>
-        <a href="#privacy">Privacy</a>
-        <a class="nav-app" href="/app/">Try Web App</a>
-        <a class="nav-cta" href="#waitlist">Join waitlist</a>
-      </nav>
+    <header class="site-header" aria-label="RemoteMom navigation">
+      <div class="container header-inner">
+        <a class="brand-lockup" href="#top" aria-label="RemoteMom home">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s-7-4.5-9-9.2C1.6 8.6 3.7 5 7.2 5c2 0 3.5 1 4.8 2.6C13.3 6 14.8 5 16.8 5c3.5 0 5.6 3.6 4.2 6.8C19 16.5 12 21 12 21z" />
+              <path d="M9.5 12.2l1.8 1.8 3.6-3.8" />
+            </svg>
+          </span>
+          <span class="brand-wordmark">RemoteMom</span>
+        </a>
+        <nav class="nav" aria-label="Page sections">
+          <div class="nav-links">
+            <a href="#fit">Features</a>
+            <a href="#story">Our Story</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#pricing">Pricing</a>
+          </div>
+          <a class="btn btn-primary btn-nav" href="/app/">Try Web App</a>
+        </nav>
+      </div>
     </header>
 
     <main id="top">
+      <!-- Centered Warm Sage & Cream Hero -->
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow">Built for the between-meetings life</p>
-          <h1 id="hero-title">RemoteMom</h1>
-          <p class="hero-subtitle">
-            A calm daily command center for remote working moms.
-          </p>
-          <p class="hero-lead">
-            Unload one messy thought with <strong>1-Tap Brain Dump</strong>—RemoteMom auto-sorts
-            your to-dos, groceries, <strong>2+ kids&apos; schedules</strong>, and partner tags into
-            one calm Today view.
-          </p>
-          <div class="hero-try-bar">
-            <a class="button-link" href="/app/">Try RemoteMom Live (Free)</a>
-            <span class="hero-try-note">Works on iPhone &amp; Android — no download needed</span>
+        <div class="container">
+          <div class="hero-emblem" aria-hidden="true">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s-7-4.5-9-9.2C1.6 8.6 3.7 5 7.2 5c2 0 3.5 1 4.8 2.6C13.3 6 14.8 5 16.8 5c3.5 0 5.6 3.6 4.2 6.8C19 16.5 12 21 12 21z" />
+              <path d="M9.2 12.3l2 2 3.8-4" />
+            </svg>
           </div>
-          <form
-            class="waitlist-form hero-form"
-            id="hero-waitlist-form"
-            data-waitlist-form
-            data-endpoint="/api/waitlist"
-          >
-            <div class="field">
-              <label for="hero-name">Name</label>
-              <input id="hero-name" name="name" autocomplete="name" required />
-            </div>
-            <div class="field">
-              <label for="hero-email">Email</label>
-              <input id="hero-email" name="email" type="email" autocomplete="email" required />
-            </div>
-            <button type="submit">Join the waitlist</button>
-            <p class="form-status" role="status" aria-live="polite"></p>
-          </form>
-        </div>
-
-        <div class="hero-visual" id="preview" aria-label="RemoteMom Today Dashboard preview">
-          <img
-            src="./remotemom-dashboard-mockup.png"
-            alt="RemoteMom Today Dashboard mobile app preview with urgent, overdue, and daily timeline sections"
-          />
-        </div>
-      </section>
-
-      <section class="proof-strip" aria-label="What RemoteMom organizes">
-        <div>
-          <strong>1-Tap Brain Dump</strong>
-          <span>speak or type once—auto-sorted into the right tabs</span>
-        </div>
-        <div>
-          <strong>Multi-Child Ready</strong>
-          <span>manage 2+ kids&apos; schedules and medicines in one view</span>
-        </div>
-        <div>
-          <strong>Partner Delegation</strong>
-          <span>tag tasks for your partner today—live 2-phone sync next</span>
-        </div>
-        <div>
-          <strong>Groceries &amp; Health</strong>
-          <span>recurring staples, aisles, and daily medicine logs</span>
-        </div>
-      </section>
-
-      <section class="fit-section" id="fit" aria-labelledby="fit-title">
-        <div class="section-copy">
-          <h2 id="fit-title">For moms who do not get a clean boundary between work and home.</h2>
-          <p>
-            RemoteMom brings the day into one view: meetings, school logistics for 2+ kids, grocery
-            needs, and medicine routines without forcing you into four separate apps.
+          <p class="hero-dotline">Work &bull; Kids &bull; Home &bull; One Calm View</p>
+          <h1 id="hero-title">
+            One Calm Day.
+            <span class="accent">Work, Kids &amp; Home.</span>
+          </h1>
+          <p class="hero-subtitle">A calm daily command center for remote working moms.</p>
+          <p class="hero-lede">
+            Unload ten swirling thoughts between calls with <strong>1-Tap Brain Dump</strong>&mdash;RemoteMom
+            auto-sorts your to-dos, groceries, <strong>2+ kids&apos; schedules</strong>, and partner
+            tags into one calm Today view.
           </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/app/">Try RemoteMom Live (Free)</a>
+            <a class="btn btn-outline" href="#pricing">See Founding Family ($29/yr)</a>
+          </div>
+          <div class="trust-pill">
+            <span class="trust-dot" aria-hidden="true"></span>
+            Works on iPhone &amp; Android &bull; No App Store download needed
+          </div>
+
+          <div class="hero-showcase">
+            <div class="hero-showcase-grid">
+              <div class="hero-phone">
+                <img
+                  src="./remotemom-dashboard-mockup.png"
+                  alt="RemoteMom Today Dashboard mobile app preview with urgent, overdue, and daily timeline sections"
+                />
+              </div>
+              <div class="hero-highlights">
+                <h2>For moms who do not get a clean boundary between work and home.</h2>
+                <p>
+                  RemoteMom brings the day into one calm view: meetings, school logistics for 2+
+                  kids, grocery needs, and medicine routines without forcing you into four separate
+                  apps.
+                </p>
+                <ul class="mini-stat-list">
+                  <li>
+                    <span class="mini-check" aria-hidden="true">&#10003;</span>
+                    <span><strong>1-Tap Voice Brain Dump:</strong> speak or type once and auto-sort into the right tabs.</span>
+                  </li>
+                  <li>
+                    <span class="mini-check" aria-hidden="true">&#10003;</span>
+                    <span><strong>Built for 2+ kids:</strong> filter schedules and medicine logs per child without juggling calendars.</span>
+                  </li>
+                  <li>
+                    <span class="mini-check" aria-hidden="true">&#10003;</span>
+                    <span><strong>Partner Sync coming next:</strong> tag tasks for your partner today&mdash;live 2-phone sync is next in Pro.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="fit-grid">
-          <article>
-            <span>01</span>
-            <h3>1-Tap Brain Dump</h3>
-            <p>
-              Unload ten swirling thoughts between calls and sort to-dos, dates, groceries, and
-              kid activities in seconds.
+      </section>
+
+      <!-- Features Grid -->
+      <section class="band alt" id="fit" aria-labelledby="fit-title">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Features</p>
+            <h2 id="fit-title">Everything between work calls and bedtime&mdash;in one calm place.</h2>
+            <p class="section-sub">
+              Designed for real remote-mom days when client deadlines, school pickups, groceries,
+              and medicine schedules all collide at 3:00 PM.
             </p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>Built for 2+ kids</h3>
-            <p>
-              Filter and organize schedules and medicine routines for multiple children without
-              juggling separate calendars.
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card">
+              <div class="icon-chip" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" y1="19" x2="12" y2="22" />
+                </svg>
+              </div>
+              <h3>1-Tap Brain Dump</h3>
+              <p>
+                Unload ten swirling thoughts between calls and sort to-dos, dates, groceries, and
+                kid activities in seconds.
+              </p>
+            </article>
+            <article class="feature-card">
+              <div class="icon-chip" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <h3>Built for 2+ kids</h3>
+              <p>
+                Filter and organize schedules and medicine routines for multiple children without
+                juggling separate calendars.
+              </p>
+            </article>
+            <article class="feature-card">
+              <div class="icon-chip" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <polyline points="16 11 18 13 22 9" />
+                </svg>
+              </div>
+              <h3>Partner Sync coming next</h3>
+              <p>
+                Tag tasks for your partner today&mdash;real-time 2-phone Partner Sync and automated
+                &ldquo;no-nag&rdquo; reminders are next in RemoteMom Pro.
+              </p>
+            </article>
+            <article class="feature-card">
+              <div class="icon-chip" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+              </div>
+              <h3>Calm Today Dashboard</h3>
+              <p>
+                See Urgent, Overdue, and Morning/Evening priorities in one glance before your first
+                call starts.
+              </p>
+            </article>
+            <article class="feature-card">
+              <div class="icon-chip" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="9" cy="21" r="1" />
+                  <circle cx="20" cy="21" r="1" />
+                  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                </svg>
+              </div>
+              <h3>Smart Grocery List</h3>
+              <p>
+                Group household items by aisle, keep recurring weekly staples ready, and check items
+                off with one tap.
+              </p>
+            </article>
+            <article class="feature-card">
+              <div class="icon-chip" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                </svg>
+              </div>
+              <h3>Medicine &amp; Health Routines</h3>
+              <p>
+                Log daily vitamins and prescriptions per person with quick Mark Taken taps so
+                nothing slips through the cracks.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Real App Screens Strip -->
+      <section class="band" id="preview" aria-labelledby="preview-title">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Inside the App</p>
+            <h2 id="preview-title">Calm by design. Ready right in your browser.</h2>
+            <p class="section-sub">
+              Real screens from the live RemoteMom Web App you can open and try free today.
             </p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>Partner Sync coming next</h3>
+          </div>
+          <div class="screens-strip">
+            <figure class="screen-frame">
+              <img src="./screens/today-dashboard.png" alt="RemoteMom Today Dashboard screen" />
+              <figcaption>
+                Today Command Center
+                <span>Brain Dump + Urgent &amp; Timeline</span>
+              </figcaption>
+            </figure>
+            <figure class="screen-frame">
+              <img src="./screens/child-schedule.png" alt="RemoteMom Multi-Child Schedule screen" />
+              <figcaption>
+                Multi-Child Schedules
+                <span>Switch between 2+ kids easily</span>
+              </figcaption>
+            </figure>
+            <figure class="screen-frame">
+              <img src="./screens/grocery.png" alt="RemoteMom Smart Grocery list screen" />
+              <figcaption>
+                Smart Groceries
+                <span>Aisles &amp; recurring staples</span>
+              </figcaption>
+            </figure>
+            <figure class="screen-frame">
+              <img src="./screens/to-dos.png" alt="RemoteMom To-Dos with partner tags screen" />
+              <figcaption>
+                To-Dos &amp; Partner Tags
+                <span>Work, household &amp; delegation</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Founder Story Section -->
+      <section class="band alt" id="story" aria-labelledby="story-title">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Our Story</p>
+            <h2 id="story-title">Built by a remote mom who was tired of carrying it all in her head.</h2>
+          </div>
+          <div class="story-body story-clear">
+            <img
+              class="story-portrait"
+              src="./screens/founder-vanessa.jpg"
+              alt="Vanessa, founder of RemoteMom"
+            />
             <p>
-              Tag tasks for your partner today—real-time 2-phone Partner Sync and automated
-              &ldquo;no-nag&rdquo; reminders are next in RemoteMom Pro.
+              Hi, I&apos;m Vanessa. Like so many moms working from home, my days aren&apos;t neatly
+              split into &ldquo;work hours&rdquo; and &ldquo;family hours.&rdquo; In the four
+              minutes between two client calls, I&apos;m remembering soccer cleats, checking if we
+              have milk, logging a vitamin dose, and trying not to forget an invoice due at 5:00 PM.
+            </p>
+            <blockquote class="story-quote">
+              &ldquo;You shouldn&apos;t need four apps, three sticky notes, and ten mental reminders
+              just to get through a Tuesday.&rdquo;
+            </blockquote>
+            <p>
+              I built <strong>RemoteMom</strong> to be the calm daily command center I wished
+              existed&mdash;starting with a fast, private mobile web app you can try free today, and
+              growing directly from real feedback from working moms toward 2-phone Partner Sync so
+              the mental load stops living solely in your head.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works 4-Step Grid -->
+      <section class="band" id="how-it-works" aria-labelledby="how-title">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">How It Works</p>
+            <h2 id="how-title">From mental clutter to a clear day in 60 seconds.</h2>
+            <p class="section-sub">
+              No heavy onboarding, no complicated boards&mdash;just instant relief on any phone.
+            </p>
+          </div>
+          <div class="steps-grid">
+            <div class="step-item">
+              <div class="step-circle">1</div>
+              <h3>Open the Web App</h3>
+              <p>Tap Try RemoteMom Live on iPhone or Android&mdash;zero App Store download needed.</p>
+            </div>
+            <div class="step-item">
+              <div class="step-circle">2</div>
+              <h3>Add to Home Screen</h3>
+              <p>Save it to your phone&apos;s home screen in 10 seconds so it opens like a native app.</p>
+            </div>
+            <div class="step-item">
+              <div class="step-circle">3</div>
+              <h3>Tap Brain Dump</h3>
+              <p>Speak or type everything swirling in your head all at once between meetings.</p>
+            </div>
+            <div class="step-item">
+              <div class="step-circle">4</div>
+              <h3>Breathe &amp; Execute</h3>
+              <p>Watch tasks, groceries, kid schedules, and partner tags land neatly in Today.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Single Centered Pricing Card (Inspired by nanascareteam.com/#pricing) -->
+      <section class="band alt" id="pricing" aria-labelledby="pricing-title">
+        <div class="container" id="tiers">
+          <div class="section-header">
+            <p class="eyebrow">Pricing</p>
+            <h2 id="pricing-title">One Price. Your Whole Household.</h2>
+            <p class="section-sub">
+              Start free today on your device. Lock in one Founding Family pass that covers both you
+              and your partner when RemoteMom Pro launches ($4.99/mo or $39/year standard).
+            </p>
+          </div>
+
+          <article class="pricing-card">
+            <span class="pricing-badge">Founding Family: $29/year</span>
+            <div class="price-row">
+              <span class="price-figure">$29</span>
+              <span class="price-period">/year</span>
+            </div>
+            <p class="price-subtitle">for your entire household (locked for life)</p>
+
+            <div class="value-pills">
+              <span class="value-pill">1 plan covers both partners</span>
+              <span class="value-pill">Rate locked forever</span>
+              <span class="value-pill">14-day refund guarantee</span>
+            </div>
+
+            <ul class="pricing-checklist">
+              <li>Instant access to the live RemoteMom Web App (iPhone &amp; Android)</li>
+              <li>1-Tap Voice Brain Dump with smart auto-sorting</li>
+              <li>Multi-Child schedules &amp; medicine routines (2+ kids)</li>
+              <li>Smart Groceries, To-Dos &amp; Partner Task Tags</li>
+              <li>First-wave 2-Phone Partner Sync &amp; Cloud Backup (Phase 3 Pro)</li>
+              <li>Automated &ldquo;no-nag&rdquo; partner reminders &amp; direct roadmap input</li>
+            </ul>
+
+            <div class="pricing-cta-wrap">
+              <a
+                class="btn btn-primary"
+                href="https://payhip.com/b/1r48K"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Lock in Founding Family ($29/yr)
+              </a>
+              <a class="pricing-alt-link" href="/app/">Or open the Free Web App first &rarr;</a>
+            </div>
+
+            <p class="pricing-fineprint">
+              One-time $29 payment covers your full first year with no surprise auto-renewals.
+              Standard RemoteMom Pro launches at $4.99/mo or $39/year. 14-day no-questions-asked
+              refund guarantee.
             </p>
           </article>
         </div>
       </section>
 
-      <section class="tier-section" id="tiers" aria-labelledby="tiers-title">
-        <h2 id="tiers-title">Free to start, with one simple household plan for Pro.</h2>
-        <div class="tier-layout">
-          <article>
-            <span class="tier-pill">Free</span>
-            <h3>Early-Access Core</h3>
-            <p>
-              Today Dashboard, 1-Tap Brain Dump, To-Dos, Groceries, Multi-Child schedules, and
-              Medicine tracking—stored privately on your device.
+      <!-- Privacy in Plain Language -->
+      <section class="band" id="privacy" aria-labelledby="privacy-title">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Trust &amp; Privacy</p>
+            <h2 id="privacy-title">Privacy in plain language</h2>
+            <p class="section-sub">
+              The mobile MVP keeps app data on your device. RemoteMom does not claim cloud backup,
+              shared access, or account sync until those features are intentionally built.
             </p>
-            <a class="tier-cta tier-cta-secondary" href="/app/">Open Free Web App</a>
-          </article>
-          <article class="tier-card-featured">
-            <span class="tier-pill tier-pill-accent">Founding Family: $29/year</span>
-            <h3>RemoteMom Pro ($4.99/mo or $39/year)</h3>
-            <p>
-              One plan covers both partners: live 2-phone Partner Sync, automated reminders, cloud
-              backup, and unlimited AI Voice Brain Dump. Lock in your Founding Family lifetime rate
-              now and get instant onboarding to the live web app plus first-wave Partner Sync.
-            </p>
+          </div>
+          <div class="privacy-grid">
+            <article class="privacy-card">
+              <h3>Local-first MVP</h3>
+              <p>
+                To-dos, groceries, child schedule items, and medicine routines are stored locally in
+                the app for now.
+              </p>
+            </article>
+            <article class="privacy-card">
+              <h3>Medicine safety</h3>
+              <p>
+                RemoteMom is an organization tool, not medical advice. Medicine names, dosage text,
+                and times are entered by you.
+              </p>
+            </article>
+            <article class="privacy-card">
+              <h3>Feedback collection</h3>
+              <p>
+                Waitlist, survey, and beta feedback may be saved in Vanessa&apos;s Google Sheet so
+                the product can improve.
+              </p>
+            </article>
+          </div>
+          <div class="center-action">
             <a
-              class="tier-cta"
+              class="btn btn-outline"
+              href="mailto:vanessa.jaralve@gmail.com?subject=RemoteMom%20beta%20feedback"
+            >
+              Send beta feedback
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Waitlist & Validation Survey Forms -->
+      <section class="band alt" id="waitlist" aria-labelledby="waitlist-title">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Stay in the Loop</p>
+            <h2 id="waitlist-title">Help shape RemoteMom as Partner Sync launches.</h2>
+            <p class="section-sub">
+              Not ready for Founding Family yet? Join the free early-access list or tell us what
+              feature would help your household most.
+            </p>
+          </div>
+
+          <div class="forms-grid">
+            <div class="form-panel">
+              <h2>Join the waitlist</h2>
+              <p>
+                Get notified first when 2-Phone Partner Sync, cloud backup, and native App Store
+                releases roll out.
+              </p>
+              <form
+                class="waitlist-form"
+                id="hero-waitlist-form"
+                data-waitlist-form
+                data-endpoint="/api/waitlist"
+              >
+                <div class="field">
+                  <label for="hero-name">Name</label>
+                  <input id="hero-name" name="name" autocomplete="name" required />
+                </div>
+                <div class="field">
+                  <label for="hero-email">Email</label>
+                  <input id="hero-email" name="email" type="email" autocomplete="email" required />
+                </div>
+                <button type="submit">Join the waitlist</button>
+                <p class="form-note">
+                  Join the early list and I will send updates as RemoteMom takes shape.
+                </p>
+                <p class="form-status" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+
+            <div class="form-panel" id="validation">
+              <h2 id="validation-title">Help validate the MVP</h2>
+              <p>
+                These answers tell us whether RemoteMom should stay simple, add premium reminders,
+                or move faster toward cloud sync and family sharing.
+              </p>
+              <form
+                class="validation-form"
+                id="validation-survey-form"
+                data-validation-form
+                data-endpoint="/api/validation"
+              >
+                <div class="field">
+                  <label for="children-count">How many children are you organizing around?</label>
+                  <select id="children-count" name="childrenCount" required>
+                    <option value="">Select one</option>
+                    <option value="one">1 child</option>
+                    <option value="two">2 children</option>
+                    <option value="three-plus">3+ children</option>
+                    <option value="expecting">Expecting or planning</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="hardest-area">Which part of your day is hardest to keep organized?</label>
+                  <select id="hardest-area" name="hardestArea" required>
+                    <option value="">Select one</option>
+                    <option value="work">Work priorities</option>
+                    <option value="child">Child schedule</option>
+                    <option value="groceries">Groceries and meals</option>
+                    <option value="health">Medicine and health routines</option>
+                    <option value="all">All of the above</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="premium-feature">Which premium feature would you pay for first?</label>
+                  <select id="premium-feature" name="premiumFeature" required>
+                    <option value="">Select one</option>
+                    <option value="multiple-children">Multiple children</option>
+                    <option value="sharing">Partner or caregiver sharing</option>
+                    <option value="reminders">Real reminders</option>
+                    <option value="calendar-sync">Calendar sync</option>
+                    <option value="cloud-backup">Cloud backup</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="price-comfort">Which price feels reasonable if RemoteMom becomes useful daily?</label>
+                  <select id="price-comfort" name="priceComfort" required>
+                    <option value="">Select one</option>
+                    <option value="free-only">I would only use a free version</option>
+                    <option value="4.99-month">$4.99/month</option>
+                    <option value="39-year">$39/year</option>
+                    <option value="6.99-month">$6.99/month</option>
+                    <option value="59-year">$59/year</option>
+                    <option value="29-founder">$29/year founding member</option>
+                  </select>
+                </div>
+                <fieldset class="field">
+                  <legend>Would you be open to a 15-minute feedback call?</legend>
+                  <div class="radio-row">
+                    <label class="radio-option">
+                      <input name="interviewPermission" type="radio" value="yes" required />
+                      Yes
+                    </label>
+                    <label class="radio-option">
+                      <input name="interviewPermission" type="radio" value="maybe" />
+                      Maybe
+                    </label>
+                    <label class="radio-option">
+                      <input name="interviewPermission" type="radio" value="no" />
+                      No
+                    </label>
+                  </div>
+                </fieldset>
+                <button type="submit">Save validation answers</button>
+                <p class="form-note">
+                  Your answers help decide what RemoteMom should become next.
+                </p>
+                <p class="form-status" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full-Bleed Final Sage CTA Band -->
+      <section class="final-cta" aria-labelledby="final-cta-title">
+        <div class="container">
+          <h2 id="final-cta-title">Ready to get the mental load out of your head?</h2>
+          <p>
+            Open the live RemoteMom Web App free right now on your phone, or lock in your lifetime
+            $29/year Founding Family pass before Partner Sync launches.
+          </p>
+          <div class="final-cta-actions">
+            <a class="btn btn-white" href="/app/">Try RemoteMom Live (Free)</a>
+            <a
+              class="btn btn-ghost-white"
               href="https://payhip.com/b/1r48K"
               target="_blank"
               rel="noopener noreferrer"
             >
               Lock in Founding Family ($29/yr)
             </a>
-            <p class="tier-note">
-              One-time $29 payment for your full first year &bull; 14-day refund guarantee &bull;
-              <a class="tier-sublink" href="#waitlist">or join the free waitlist first</a>
-            </p>
-          </article>
+          </div>
         </div>
-      </section>
-
-      <section class="privacy-section" id="privacy" aria-labelledby="privacy-title">
-        <div class="section-copy">
-          <h2 id="privacy-title">Privacy in plain language</h2>
-          <p>
-            The mobile MVP keeps app data on your device. RemoteMom does not claim cloud backup,
-            shared access, or account sync until those features are intentionally built.
-          </p>
-        </div>
-        <div class="privacy-grid">
-          <article>
-            <h3>Local-first MVP</h3>
-            <p>
-              To-dos, groceries, child schedule items, and medicine routines are stored locally in
-              the app for now.
-            </p>
-          </article>
-          <article>
-            <h3>Medicine safety</h3>
-            <p>
-              RemoteMom is an organization tool, not medical advice. Medicine names, dosage text,
-              and times are entered by you.
-            </p>
-          </article>
-          <article>
-            <h3>Feedback collection</h3>
-            <p>
-              Waitlist, survey, and beta feedback may be saved in Vanessa's Google Sheet so the
-              product can improve.
-            </p>
-          </article>
-        </div>
-        <a class="feedback-link" href="mailto:vanessa.jaralve@gmail.com?subject=RemoteMom%20beta%20feedback">
-          Send beta feedback
-        </a>
-      </section>
-
-      <section class="validation-section" id="validation" aria-labelledby="validation-title">
-        <div class="section-copy">
-          <h2 id="validation-title">Help validate the MVP</h2>
-          <p>
-            These answers tell us whether RemoteMom should stay simple, add premium reminders, or
-            move toward cloud sync and family sharing.
-          </p>
-        </div>
-        <form
-          class="validation-form"
-          id="validation-survey-form"
-          data-validation-form
-          data-endpoint="/api/validation"
-        >
-          <div class="field">
-            <label for="children-count">How many children are you organizing around?</label>
-            <select id="children-count" name="childrenCount" required>
-              <option value="">Select one</option>
-              <option value="one">1 child</option>
-              <option value="two">2 children</option>
-              <option value="three-plus">3+ children</option>
-              <option value="expecting">Expecting or planning</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="hardest-area">Which part of your day is hardest to keep organized?</label>
-            <select id="hardest-area" name="hardestArea" required>
-              <option value="">Select one</option>
-              <option value="work">Work priorities</option>
-              <option value="child">Child schedule</option>
-              <option value="groceries">Groceries and meals</option>
-              <option value="health">Medicine and health routines</option>
-              <option value="all">All of the above</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="premium-feature">Which premium feature would you pay for first?</label>
-            <select id="premium-feature" name="premiumFeature" required>
-              <option value="">Select one</option>
-              <option value="multiple-children">Multiple children</option>
-              <option value="sharing">Partner or caregiver sharing</option>
-              <option value="reminders">Real reminders</option>
-              <option value="calendar-sync">Calendar sync</option>
-              <option value="cloud-backup">Cloud backup</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="price-comfort">Which price feels reasonable if RemoteMom becomes useful daily?</label>
-            <select id="price-comfort" name="priceComfort" required>
-              <option value="">Select one</option>
-              <option value="free-only">I would only use a free version</option>
-              <option value="4.99-month">$4.99/month</option>
-              <option value="39-year">$39/year</option>
-              <option value="6.99-month">$6.99/month</option>
-              <option value="59-year">$59/year</option>
-              <option value="29-founder">$29/year founding member</option>
-            </select>
-          </div>
-          <fieldset class="field">
-            <legend>Would you be open to a 15-minute feedback call?</legend>
-            <label class="radio-option">
-              <input name="interviewPermission" type="radio" value="yes" required />
-              Yes
-            </label>
-            <label class="radio-option">
-              <input name="interviewPermission" type="radio" value="maybe" />
-              Maybe
-            </label>
-            <label class="radio-option">
-              <input name="interviewPermission" type="radio" value="no" />
-              No
-            </label>
-          </fieldset>
-          <button type="submit">Save validation answers</button>
-          <p class="form-note">Your answers help decide what RemoteMom should become next.</p>
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
-      </section>
-
-      <section class="waitlist-section" id="waitlist" aria-labelledby="waitlist-title">
-        <div>
-          <h2 id="waitlist-title">Help shape RemoteMom before it launches.</h2>
-          <p>
-            Join the early waitlist and I will use your feedback to decide what belongs in the paid
-            version.
-          </p>
-        </div>
-        <form
-          class="waitlist-form"
-          id="footer-waitlist-form"
-          data-waitlist-form
-          data-endpoint="/api/waitlist"
-        >
-          <div class="field">
-            <label for="footer-name">Name</label>
-            <input id="footer-name" name="name" autocomplete="name" required />
-          </div>
-          <div class="field">
-            <label for="footer-email">Email</label>
-            <input id="footer-email" name="email" type="email" autocomplete="email" required />
-          </div>
-          <button type="submit">Join the waitlist</button>
-          <p class="form-note">
-            Join the early list and I will send updates as RemoteMom takes shape.
-          </p>
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
       </section>
     </main>
 
     <footer class="site-footer">
-      <span>RemoteMom</span>
-      <span>Built with care for remote working moms.</span>
+      <div class="container">
+        <div class="brand-lockup footer-lockup">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s-7-4.5-9-9.2C1.6 8.6 3.7 5 7.2 5c2 0 3.5 1 4.8 2.6C13.3 6 14.8 5 16.8 5c3.5 0 5.6 3.6 4.2 6.8C19 16.5 12 21 12 21z" />
+              <path d="M9.5 12.2l1.8 1.8 3.6-3.8" />
+            </svg>
+          </span>
+          <span class="brand-wordmark">RemoteMom</span>
+        </div>
+        <div class="footer-links">
+          <a href="/app/">Web App</a>
+          <a href="#fit">Features</a>
+          <a href="#story">Our Story</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#privacy">Privacy</a>
+          <a href="/launchpad/">Launchpad</a>
+          <a href="mailto:vanessa.jaralve@gmail.com?subject=RemoteMom%20beta%20feedback">Contact</a>
+        </div>
+        <p class="footer-meta">
+          Built with care for remote working moms. RemoteMom is a personal organization tool and
+          does not provide medical advice.
+        </p>
+      </div>
     </footer>
 
     <script src="./waitlist.js"></script>
