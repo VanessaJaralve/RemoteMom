@@ -14,6 +14,16 @@
       "package": "com.vanessajaralve.remotemom",
       "versionCode": 2
     },
+    "web": {
+      "bundler": "metro",
+      "name": "RemoteMom",
+      "shortName": "RemoteMom",
+      "backgroundColor": "#F7F4EF",
+      "themeColor": "#1F2D50"
+    },
+    "experiments": {
+      "baseUrl": "/app"
+    },
     "assetBundlePatterns": [
       "**/*"
     ],
