@@ -1,7 +1,9 @@
-# Phase 2: 15-Second Demo & Demand Push Kit ($0 Budget)
+# Phase 2: 27-Second Demo & Demand Push Kit ($0 Budget)
 
-**Waitlist URL:** `https://remote-mom.vercel.app/#waitlist`  
-**Goal:** Get 15–25 new waitlist signups (and confirm willingness to pay **$4.99/mo** or **$39/yr** for a 2-partner household plan) before building Phase 3 cloud sync.
+**Landing Page (Bio Link):** `https://remote-mom.vercel.app/`  
+**Live Free Web App (No Download):** `https://remote-mom.vercel.app/app/`  
+**Founding Family Checkout ($29/yr Rate Lock):** `https://payhip.com/b/1r48K`  
+**Goal:** Drive moms to try the live web app free, collect 15–25 new waitlist signups, and land your first **Founding Family ($29/yr)** pre-orders before building Phase 3 cloud sync.
 
 ---
 
@@ -38,7 +40,7 @@
 >
 > Next up: real-time **Partner Sync** so the app nudges your partner instead of you.
 >
-> Comment **CALM** and I'll send you the free waitlist link (or grab it in my bio: remote-mom.vercel.app) 👇
+> You can try it FREE right now in your phone browser (no download needed) — comment **CALM** and I'll DM you the link, or tap the link in my bio: `remote-mom.vercel.app` 👇
 >
 > #workingmom #wfhmom #remotemom #mentalload #invisiblelabor #momlife #productivityformoms
 
@@ -51,30 +53,35 @@
 >
 > I just added a **1-Tap Brain Dump** where you can dump one messy thought (*"Remind Mark to pack Emma's cleats tonight, buy milk and diapers, piano at 4pm"*) and it automatically splits it into your To-Dos, Grocery list, Kid schedules, and Partner tags.
 >
-> *(Attach 15-second screen recording)*
+> *(Attach your 27-second RemoteMom Brain Dump Reel)*
 >
-> I'm deciding what to build next—would **2-phone Partner Sync** (where tasks assigned to your partner automatically show up on their phone with reminders) be something you'd actually use? Happy to share the free early-access waitlist if anyone wants to test it!
+> It's live right now as a free web app (no App Store download needed) if anyone wants to play with it! I'm deciding what to prioritize next—would **2-phone Partner Sync** (where tasks assigned to your partner automatically show up on their phone with reminders) be something you'd actually use? Comment **CALM** or message me and I'll share the free link!
 
 ---
 
 ## 4. Follow-Up DM / Reply Script (For Commenters & Validation Respondents)
 
 ### Reply to `"CALM"` commenters (DM)
-> Hey [Name]! Thanks for commenting on the RemoteMom demo 💛 Here’s the early-access waitlist link: https://remote-mom.vercel.app/#waitlist
+> Hey [Name]! Thanks for commenting on the RemoteMom demo 💛 You can try the free web app right in your phone browser here (no download needed): https://remote-mom.vercel.app/app/
 >
-> Quick question while I build the next update: if we add **real-time Partner Sync + automated reminders** (1 plan covers both you and your partner), would **$4.99/mo** or **$39/yr** feel fair to you—or is there one feature you’d need first?
+> If you want to lock in early access to **real-time 2-phone Partner Sync + Cloud Backup** (1 plan covers both you and your partner), we also opened **Founding Family early access for $29/yr locked for life** (normally $39/yr): https://payhip.com/b/1r48K
+>
+> Would love to hear what you think once you try Brain Dump!
 
 ### Follow-Up to Validation Sheet Respondents (`yes` / `maybe` for interview)
 > Hi [Name], Vanessa here from RemoteMom! Earlier you filled out my quick working-mom survey and mentioned **[Partner Sharing / Multiple Children]** would help most.
 >
-> I just built Multi-Child support + a 1-Tap Brain Dump into the app! Would you be open to a quick 10-minute chat (or just replying here) after seeing a 15-second video of it? I'm offering early founding access to moms who help shape the Partner Sync version.
+> I just launched Multi-Child support + 1-Tap Brain Dump live on the web so you can try it free right on your phone (no download needed): https://remote-mom.vercel.app/app/
+>
+> We also just opened a **$29/yr Founding Family pass** (lifetime rate lock, includes Partner Sync when it launches) here: https://payhip.com/b/1r48K — I'd love your honest feedback on the live app either way!
 
 ---
 
 ## 5. What to Track Over the Next 7 Days
 
-- [ ] Film 15-second screen recording (takes ~5 mins)
-- [ ] Post on Instagram Reels + TikTok + 2–3 WFH/Working Mom Facebook groups
-- [ ] Reply to every comment / DM within 24 hours with the waitlist link + pricing question
-- [ ] Check `Waitlist` tab in Google Sheets after 7 days:
-  - **Green light for Phase 3:** 15+ new signups or 5+ moms confirming **$4.99/mo or $39/yr** for Partner Sync
+- [x] Produce 27-second demo Reel (`remotemom-brain-dump-reel`)
+- [x] Launch live Web App (`/app/`) and Founding Family ($29/yr) Payhip checkout (`https://payhip.com/b/1r48K`)
+- [ ] Post your Reel on Instagram Reels + TikTok + 2–3 WFH/Working Mom Facebook groups with `remote-mom.vercel.app` in bio
+- [ ] Reply to every comment / DM within 24 hours with the live `/app/` link + Founding Family link
+- [ ] Check `Waitlist` tab in Google Sheets + Payhip Dashboard after 7 days:
+  - **Green light for Phase 3:** 15+ new waitlist signups or 3–5+ Founding Family ($29/yr) sales confirming Partner Sync demand
