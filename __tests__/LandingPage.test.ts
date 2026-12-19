@@ -38,6 +38,10 @@ describe('RemoteMom landing page', () => {
 
     expect(html).toContain('RemoteMom');
     expect(html).toContain('A calm daily command center for remote working moms.');
+    expect(html).toContain('1-Tap Brain Dump');
+    expect(html).toContain('Built for 2+ kids');
+    expect(html).toContain('Founding Family: $29/year');
+    expect(html).toContain('Reserve Founding Family spot');
     expect(html).toContain('Join the waitlist');
     expect(html).toContain('name="name"');
     expect(html).toContain('name="email"');
