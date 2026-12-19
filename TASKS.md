@@ -36,7 +36,8 @@
 - [x] Produce demo Reel (`remotemom-brain-dump-reel` in ContentSkills Collage style featuring founder portrait, 1-Tap Brain Dump, 2 Kids, and Partner Sync preview)
 - [x] Update live landing page (`landing/index.html`) to match 1-Tap Brain Dump, Multi-Child (2+ kids), and Founding Family ($29/yr) waitlist positioning
 - [x] Export RemoteMom as a live mobile Web App / PWA at `/app/` (`landing/app/`) linked from the landing page ($0 hosting on Vercel)
-- [ ] Post the demo clip on Instagram Reels / TikTok / Facebook mom groups linking to `https://remote-mom.vercel.app/#waitlist`
+- [x] Publish Founding Family ($29/yr) Payhip checkout (`https://payhip.com/b/1r48K`) with branded Welcome Guide PDF and wire into `landing/index.html`
+- [ ] Post the demo clip on Instagram Reels / TikTok / Facebook mom groups linking to `https://remote-mom.vercel.app/`
 - [ ] Follow up with validation respondents who marked `yes` / `maybe` for interviews
 - [ ] Confirm target launch price (**$4.99/mo** or **$39/yr** household plan)
 
@@ -70,3 +71,4 @@
 | 2026-12-12 | Phone-tested in Expo Go (`async-storage@2.2.0`), fixed month/full-date parsing, added `Coming up later` section, explicit tab destination labels, and inline tag + due-date editing on Brain Dump cards (37/37 suites, 459/459 tests passing). Phase 1 complete! |
 | 2026-12-19 | Produced `remotemom-brain-dump-reel` in ContentSkills and updated `landing/index.html` + `landing/styles.css` with 1-Tap Brain Dump, Multi-Child (2+ kids), and Founding Family ($29/yr) waitlist positioning. |
 | 2026-12-19 | Exported RemoteMom as a live mobile Web App / PWA (`landing/app/` with `manifest.json`, `icon.svg`, `build:web` script) and linked `Try RemoteMom Live (Free)` from `landing/index.html`. |
+| 2026-12-19 | Published RemoteMom Founding Family ($29/yr) checkout on Payhip (`https://payhip.com/b/1r48K`) with branded 1-page Welcome Guide PDF, wired checkout button into `landing/index.html`, and updated launch captions/DM scripts. |

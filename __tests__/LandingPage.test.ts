@@ -41,7 +41,8 @@ describe('RemoteMom landing page', () => {
     expect(html).toContain('1-Tap Brain Dump');
     expect(html).toContain('Built for 2+ kids');
     expect(html).toContain('Founding Family: $29/year');
-    expect(html).toContain('Reserve Founding Family spot');
+    expect(html).toContain('Lock in Founding Family ($29/yr)');
+    expect(html).toContain('href="https://payhip.com/b/1r48K"');
     expect(html).toContain('Try RemoteMom Live (Free)');
     expect(html).toContain('href="/app/"');
     expect(existsSync(join(landingDir, 'app', 'index.html'))).toBe(true);

@@ -428,6 +428,20 @@ h3 {
   border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
+.tier-section .tier-note {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 4px 0 0;
+}
+
+.tier-sublink {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .privacy-section {
   background: #fbfaf7;
   display: grid;
