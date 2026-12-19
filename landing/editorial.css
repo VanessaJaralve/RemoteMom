@@ -462,10 +462,8 @@ h3 {
 }
 
 .hero-phone img {
-  border: 1px solid var(--rule);
-  border-radius: 26px;
-  box-shadow: 0 20px 48px rgba(23, 61, 50, 0.14);
-  max-height: 440px;
+  border-radius: 30px;
+  max-height: 460px;
   object-fit: contain;
 }
 
