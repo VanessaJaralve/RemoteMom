@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#1F2D50"/>
-  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="290" font-weight="800">R</text>
+  <rect width="512" height="512" rx="112" fill="#173D32"/>
+  <rect x="34" y="34" width="444" height="444" rx="84" fill="none" stroke="#A9C0A8" stroke-opacity="0.45" stroke-width="6"/>
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#F6EBDD" font-family="'Josefin Sans', Arial, sans-serif" font-size="214" font-weight="600" letter-spacing="10">RM</text>
 </svg>

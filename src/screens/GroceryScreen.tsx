@@ -9,7 +9,12 @@ import {
 } from 'react-native';
 
 import { EmptyState } from '../components/EmptyState';
-import { LIFE_AREA_COLORS, SURFACE_COLORS } from '../constants/colors';
+import {
+  BRAND_COLORS,
+  BRAND_FONTS,
+  LIFE_AREA_COLORS,
+  SURFACE_COLORS
+} from '../constants/colors';
 import type { GroceryItem } from '../models/GroceryItem';
 import { useAppState } from '../state/AppState';
 import { formatReminderLabel } from '../utils/reminders';
@@ -306,61 +311,63 @@ export function GroceryScreen() {
 const styles = StyleSheet.create({
   addButton: {
     alignItems: 'center',
-    backgroundColor: LIFE_AREA_COLORS.household,
-    borderRadius: 6,
+    backgroundColor: BRAND_COLORS.forest,
+    borderRadius: 999,
     minHeight: 44,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     paddingVertical: 12,
     justifyContent: 'center'
   },
   addButtonText: {
-    color: '#FFFFFF',
+    color: BRAND_COLORS.cream,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 16,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   cancelButton: {
     alignItems: 'center',
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 6,
+    borderRadius: 999,
     borderWidth: 1,
     minHeight: 44,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     paddingVertical: 12,
     justifyContent: 'center'
   },
   cancelButtonText: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 16,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   checkbox: {
     alignItems: 'center',
     borderColor: SURFACE_COLORS.muted,
-    borderRadius: 4,
+    borderRadius: 6,
     borderWidth: 2,
     height: 26,
     justifyContent: 'center',
     width: 26
   },
   checkboxChecked: {
-    backgroundColor: LIFE_AREA_COLORS.household,
-    borderColor: LIFE_AREA_COLORS.household
+    backgroundColor: BRAND_COLORS.forest,
+    borderColor: BRAND_COLORS.forest
   },
   checkboxText: {
-    color: '#FFFFFF',
+    color: BRAND_COLORS.cream,
     fontSize: 16,
     fontWeight: '800',
     lineHeight: 18
   },
   categoryOption: {
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: SURFACE_COLORS.input,
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 6,
+    borderRadius: 999,
     borderWidth: 1,
     justifyContent: 'center',
     minHeight: 44,
-    paddingHorizontal: 12,
+    paddingHorizontal: 14,
     paddingVertical: 9
   },
   categoryOptionRow: {
@@ -369,35 +376,38 @@ const styles = StyleSheet.create({
     gap: 8
   },
   categoryOptionSelected: {
-    backgroundColor: LIFE_AREA_COLORS.household,
-    borderColor: LIFE_AREA_COLORS.household
+    backgroundColor: BRAND_COLORS.forest,
+    borderColor: BRAND_COLORS.forest
   },
   categoryOptionText: {
     color: SURFACE_COLORS.text,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '600',
     textTransform: 'lowercase'
   },
   categoryOptionTextSelected: {
-    color: '#FFFFFF'
+    color: BRAND_COLORS.cream
   },
   categorySelector: {
     gap: 8
   },
   categorySelectorLabel: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 13,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   checkedText: {
     color: LIFE_AREA_COLORS.health,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 13,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   deleteButton: {
     alignItems: 'center',
-    borderColor: '#B42318',
-    borderRadius: 6,
+    borderColor: BRAND_COLORS.rust,
+    borderRadius: 999,
     borderWidth: 1,
     flex: 1,
     minHeight: 44,
@@ -406,9 +416,10 @@ const styles = StyleSheet.create({
     paddingVertical: 10
   },
   deleteButtonText: {
-    color: '#B42318',
+    color: BRAND_COLORS.rust,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 13,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   container: {
     backgroundColor: SURFACE_COLORS.background,
@@ -420,29 +431,31 @@ const styles = StyleSheet.create({
     paddingVertical: 24
   },
   eyebrow: {
-    color: LIFE_AREA_COLORS.household,
-    fontSize: 13,
-    fontWeight: '700',
-    letterSpacing: 0,
+    color: BRAND_COLORS.rust,
+    fontFamily: BRAND_FONTS.heading,
+    fontSize: 12,
+    fontWeight: '600',
+    letterSpacing: 2,
     textTransform: 'uppercase'
   },
   form: {
     backgroundColor: SURFACE_COLORS.card,
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 8,
+    borderRadius: 14,
     borderWidth: 1,
     gap: 12,
-    padding: 14
+    padding: 15
   },
   header: {
     gap: 6
   },
   input: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: SURFACE_COLORS.input,
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 6,
+    borderRadius: 10,
     borderWidth: 1,
     color: SURFACE_COLORS.text,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 16,
     paddingHorizontal: 12,
     paddingVertical: 12
@@ -467,8 +480,9 @@ const styles = StyleSheet.create({
   },
   itemName: {
     color: SURFACE_COLORS.text,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 16,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   itemNameChecked: {
     color: SURFACE_COLORS.muted,
@@ -477,10 +491,10 @@ const styles = StyleSheet.create({
   itemCard: {
     backgroundColor: SURFACE_COLORS.card,
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 8,
+    borderRadius: 14,
     borderWidth: 1,
     gap: 12,
-    padding: 12
+    padding: 13
   },
   itemMainRow: {
     alignItems: 'flex-start',
@@ -488,53 +502,57 @@ const styles = StyleSheet.create({
     gap: 12
   },
   recurringBadge: {
-    backgroundColor: LIFE_AREA_COLORS.health,
-    borderRadius: 5,
-    paddingHorizontal: 8,
+    backgroundColor: BRAND_COLORS.sage,
+    borderRadius: 999,
+    paddingHorizontal: 10,
     paddingVertical: 3
   },
   recurringBadgeText: {
-    color: '#FFFFFF',
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 11,
-    fontWeight: '700',
-    letterSpacing: 0,
+    fontWeight: '600',
+    letterSpacing: 0.4,
     textTransform: 'uppercase'
   },
   recurringToggle: {
     alignItems: 'center',
     backgroundColor: SURFACE_COLORS.card,
-    borderColor: LIFE_AREA_COLORS.household,
-    borderRadius: 6,
+    borderColor: BRAND_COLORS.forest,
+    borderRadius: 999,
     borderWidth: 1,
     minHeight: 44,
     justifyContent: 'center',
-    paddingHorizontal: 12,
+    paddingHorizontal: 14,
     paddingVertical: 10
   },
   recurringToggleActive: {
-    backgroundColor: LIFE_AREA_COLORS.household
+    backgroundColor: BRAND_COLORS.forest
   },
   recurringToggleText: {
-    color: LIFE_AREA_COLORS.household,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 14,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   recurringToggleTextActive: {
-    color: '#FFFFFF'
+    color: BRAND_COLORS.cream
   },
   reminderText: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 13,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   section: {
     gap: 8
   },
   sectionTitle: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 15,
-    fontWeight: '800',
-    letterSpacing: 0,
+    fontWeight: '600',
+    letterSpacing: 0.4,
     textTransform: 'lowercase'
   },
   sections: {
@@ -542,8 +560,8 @@ const styles = StyleSheet.create({
   },
   secondaryButton: {
     alignItems: 'center',
-    borderColor: SURFACE_COLORS.muted,
-    borderRadius: 6,
+    borderColor: BRAND_COLORS.forest,
+    borderRadius: 999,
     borderWidth: 1,
     flex: 1,
     minHeight: 44,
@@ -552,18 +570,21 @@ const styles = StyleSheet.create({
     paddingVertical: 10
   },
   secondaryButtonText: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 13,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   summary: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 15
   },
   title: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 28,
-    fontWeight: '700',
-    letterSpacing: 0
+    fontWeight: '600',
+    letterSpacing: -0.3
   }
 });

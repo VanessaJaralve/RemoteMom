@@ -7,7 +7,7 @@
     "userInterfaceStyle": "light",
     "scheme": "remotemom",
     "splash": {
-      "backgroundColor": "#F7F4EF",
+      "backgroundColor": "#F6EBDD",
       "resizeMode": "contain"
     },
     "android": {
@@ -18,8 +18,8 @@
       "bundler": "metro",
       "name": "RemoteMom",
       "shortName": "RemoteMom",
-      "backgroundColor": "#F7F4EF",
-      "themeColor": "#1F2D50"
+      "backgroundColor": "#F6EBDD",
+      "themeColor": "#173D32"
     },
     "experiments": {
       "baseUrl": "/app"

@@ -11,7 +11,7 @@ describe('RemoteMom app shell', () => {
     expect(appConfig.expo.name).toBe('RemoteMom');
     expect(appConfig.expo.slug).toBe('remotemom');
     expect(appConfig.expo.scheme).toBe('remotemom');
-    expect(appConfig.expo.splash.backgroundColor).toBe('#F7F4EF');
+    expect(appConfig.expo.splash.backgroundColor).toBe('#F6EBDD');
   });
 
   it('renders the core bottom tab labels and the beta trust area', async () => {
@@ -32,12 +32,12 @@ describe('RemoteMom app shell', () => {
     expect(getByText('Morning')).toBeOnTheScreen();
   });
 
-  it('exports the exact life-area color system from the project brief', () => {
+  it('exports the Brand Guide v1.0 life-area color system', () => {
     expect(LIFE_AREA_COLORS).toEqual({
-      work: '#1F2D50',
-      kid: '#E0654D',
-      health: '#C9A227',
-      household: '#6B6B6B'
+      work: '#173D32',
+      kid: '#6E342A',
+      health: '#3E6352',
+      household: '#555E59'
     });
   });
 });

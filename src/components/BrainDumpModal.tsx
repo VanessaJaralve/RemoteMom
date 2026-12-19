@@ -8,7 +8,12 @@ import {
   View
 } from 'react-native';
 
-import { LIFE_AREA_COLORS, SURFACE_COLORS } from '../constants/colors';
+import {
+  BRAND_COLORS,
+  BRAND_FONTS,
+  LIFE_AREA_COLORS,
+  SURFACE_COLORS
+} from '../constants/colors';
 import type { Child } from '../models/Child';
 import type { TaskLifeArea } from '../models/Task';
 import { useAppState } from '../state/AppState';
@@ -610,7 +615,7 @@ export function BrainDumpModal({
                                   {
                                     backgroundColor: isActive
                                       ? TASK_LIFE_AREA_COLORS[area]
-                                      : '#FFFFFF',
+                                      : SURFACE_COLORS.input,
                                     borderColor: TASK_LIFE_AREA_COLORS[area]
                                   }
                                 ]}
@@ -618,7 +623,11 @@ export function BrainDumpModal({
                                 <Text
                                   style={[
                                     styles.lifeAreaChipText,
-                                    { color: isActive ? '#FFFFFF' : TASK_LIFE_AREA_COLORS[area] }
+                                    {
+                                      color: isActive
+                                        ? BRAND_COLORS.cream
+                                        : TASK_LIFE_AREA_COLORS[area]
+                                    }
                                   ]}
                                 >
                                   {TASK_LIFE_AREA_LABELS[area]}
@@ -719,20 +728,21 @@ export function BrainDumpModal({
 
 const styles = StyleSheet.create({
   assigneeBadge: {
-    backgroundColor: '#E7F5F4',
-    borderColor: '#A8DAD8',
-    borderRadius: 5,
+    backgroundColor: BRAND_COLORS.sageTint,
+    borderColor: BRAND_COLORS.sageBorder,
+    borderRadius: 999,
     borderWidth: 1,
-    paddingHorizontal: 8,
+    paddingHorizontal: 9,
     paddingVertical: 3
   },
   assigneeBadgeText: {
-    color: '#0F6F76',
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 11,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   backdrop: {
-    backgroundColor: 'rgba(31, 45, 80, 0.45)',
+    backgroundColor: BRAND_COLORS.backdrop,
     flex: 1,
     justifyContent: 'flex-end'
   },
@@ -743,69 +753,74 @@ const styles = StyleSheet.create({
   },
   checkIndicator: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '600',
     marginLeft: 'auto'
   },
   childBadge: {
-    backgroundColor: '#FDE9E4',
-    borderRadius: 5,
-    paddingHorizontal: 8,
+    backgroundColor: BRAND_COLORS.rustTint,
+    borderRadius: 999,
+    paddingHorizontal: 9,
     paddingVertical: 3
   },
   childBadgeText: {
-    color: LIFE_AREA_COLORS.kid,
+    color: BRAND_COLORS.rust,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 11,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   closeButton: {
     alignItems: 'center',
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 6,
+    borderRadius: 999,
     borderWidth: 1,
     justifyContent: 'center',
     minHeight: 44,
-    paddingHorizontal: 14
+    paddingHorizontal: 16
   },
   closeButtonText: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 14,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   dateEditor: {
     gap: 6,
     marginTop: 6
   },
   dateInput: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: SURFACE_COLORS.input,
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 6,
+    borderRadius: 10,
     borderWidth: 1,
     color: SURFACE_COLORS.text,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 14,
     paddingHorizontal: 10,
     paddingVertical: 8
   },
   dateQuickChip: {
-    backgroundColor: '#F7F4EF',
+    backgroundColor: BRAND_COLORS.cream,
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 5,
+    borderRadius: 999,
     borderWidth: 1,
-    paddingHorizontal: 10,
+    paddingHorizontal: 11,
     paddingVertical: 5
   },
   dateQuickChipText: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 12,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   draftCard: {
     backgroundColor: SURFACE_COLORS.card,
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 8,
+    borderRadius: 14,
     borderWidth: 1,
     gap: 6,
-    padding: 12
+    padding: 13
   },
   draftCardUnselected: {
     opacity: 0.48
@@ -818,36 +833,42 @@ const styles = StyleSheet.create({
   },
   draftMeta: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 13
   },
   draftTitle: {
     color: SURFACE_COLORS.text,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 16,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   exampleButton: {
     alignItems: 'center',
     backgroundColor: SURFACE_COLORS.card,
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 6,
+    borderRadius: 999,
     borderWidth: 1,
     justifyContent: 'center',
     minHeight: 44,
-    paddingHorizontal: 14
+    paddingHorizontal: 16
   },
   exampleButtonText: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 14,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   eyebrow: {
-    color: '#0F6F76',
+    color: BRAND_COLORS.rust,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '600',
+    letterSpacing: 1.8,
     textTransform: 'uppercase'
   },
   helperText: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 14,
     lineHeight: 20
   },
@@ -857,25 +878,27 @@ const styles = StyleSheet.create({
     paddingVertical: 4
   },
   kindBadge: {
-    borderRadius: 5,
-    paddingHorizontal: 8,
+    borderRadius: 999,
+    paddingHorizontal: 9,
     paddingVertical: 3
   },
   kindBadgeText: {
-    color: '#FFFFFF',
+    color: BRAND_COLORS.cream,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: '600',
     textTransform: 'uppercase'
   },
   lifeAreaChip: {
-    borderRadius: 5,
+    borderRadius: 999,
     borderWidth: 1,
-    paddingHorizontal: 10,
+    paddingHorizontal: 11,
     paddingVertical: 5
   },
   lifeAreaChipText: {
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 12,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   lifeAreaRow: {
     flexDirection: 'row',
@@ -884,21 +907,23 @@ const styles = StyleSheet.create({
     marginTop: 4
   },
   medicineNotice: {
-    backgroundColor: '#FFF8E5',
-    borderColor: '#E7D08A',
-    borderRadius: 6,
+    backgroundColor: BRAND_COLORS.rustTint,
+    borderColor: BRAND_COLORS.rustBorder,
+    borderRadius: 10,
     borderWidth: 1,
     padding: 10
   },
   medicineNoticeText: {
     color: SURFACE_COLORS.text,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 13,
     lineHeight: 18
   },
   previewHeading: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 16,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   previewSection: {
     gap: 10,
@@ -906,8 +931,8 @@ const styles = StyleSheet.create({
   },
   saveAllButton: {
     alignItems: 'center',
-    backgroundColor: '#0F8A94',
-    borderRadius: 8,
+    backgroundColor: BRAND_COLORS.forest,
+    borderRadius: 999,
     justifyContent: 'center',
     minHeight: 48,
     paddingHorizontal: 16,
@@ -917,14 +942,15 @@ const styles = StyleSheet.create({
     opacity: 0.45
   },
   saveAllButtonText: {
-    color: '#FFFFFF',
+    color: BRAND_COLORS.cream,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 16,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   sheet: {
     backgroundColor: SURFACE_COLORS.background,
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 12,
+    borderRadius: 16,
     borderWidth: 1,
     overflow: 'hidden'
   },
@@ -950,54 +976,59 @@ const styles = StyleSheet.create({
   },
   sortButton: {
     alignItems: 'center',
-    backgroundColor: LIFE_AREA_COLORS.work,
-    borderRadius: 8,
+    backgroundColor: BRAND_COLORS.forest,
+    borderRadius: 999,
     justifyContent: 'center',
     minHeight: 48,
     paddingHorizontal: 16,
     paddingVertical: 12
   },
   sortButtonText: {
-    color: '#FFFFFF',
+    color: BRAND_COLORS.cream,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 16,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   statusText: {
-    color: '#0F6F76',
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 14,
     fontWeight: '600',
     lineHeight: 20
   },
   textArea: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: SURFACE_COLORS.input,
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 8,
+    borderRadius: 12,
     borderWidth: 1,
     color: SURFACE_COLORS.text,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 16,
     minHeight: 108,
     padding: 12
   },
   title: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 20,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   voiceButton: {
     alignItems: 'center',
-    backgroundColor: LIFE_AREA_COLORS.kid,
-    borderRadius: 6,
+    backgroundColor: BRAND_COLORS.rust,
+    borderRadius: 999,
     flex: 1,
     justifyContent: 'center',
     minHeight: 44,
     paddingHorizontal: 14
   },
   voiceButtonActive: {
-    backgroundColor: '#B42318'
+    backgroundColor: BRAND_COLORS.forestDark
   },
   voiceButtonText: {
-    color: '#FFFFFF',
+    color: BRAND_COLORS.cream,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 15,
-    fontWeight: '700'
+    fontWeight: '600'
   }
 });

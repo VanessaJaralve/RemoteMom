@@ -1,7 +1,11 @@
 import React, { useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { LIFE_AREA_COLORS, SURFACE_COLORS } from '../constants/colors';
+import {
+  BRAND_COLORS,
+  BRAND_FONTS,
+  SURFACE_COLORS
+} from '../constants/colors';
 
 const FEEDBACK_EMAIL = 'vanessa.jaralve@gmail.com';
 const FEEDBACK_URL = `mailto:${FEEDBACK_EMAIL}?subject=RemoteMom%20beta%20feedback`;
@@ -91,6 +95,7 @@ const styles = StyleSheet.create({
   },
   cardBody: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 14,
     lineHeight: 20
   },
@@ -98,9 +103,10 @@ const styles = StyleSheet.create({
     gap: 10
   },
   cardTitle: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: '600',
     lineHeight: 22
   },
   container: {
@@ -113,53 +119,58 @@ const styles = StyleSheet.create({
     paddingVertical: 24
   },
   eyebrow: {
-    color: LIFE_AREA_COLORS.work,
-    fontSize: 13,
-    fontWeight: '700',
-    letterSpacing: 0,
+    color: BRAND_COLORS.rust,
+    fontFamily: BRAND_FONTS.heading,
+    fontSize: 12,
+    fontWeight: '600',
+    letterSpacing: 2,
     textTransform: 'uppercase'
   },
   feedbackButton: {
     alignItems: 'center',
     alignSelf: 'flex-start',
-    backgroundColor: '#0F8A94',
-    borderRadius: 6,
+    backgroundColor: BRAND_COLORS.forest,
+    borderRadius: 999,
     justifyContent: 'center',
     minHeight: 44,
-    paddingHorizontal: 14,
+    paddingHorizontal: 18,
     paddingVertical: 12
   },
   feedbackButtonText: {
-    color: '#FFFFFF',
+    color: BRAND_COLORS.cream,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 15,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   feedbackCopy: {
     gap: 5
   },
   feedbackPanel: {
-    backgroundColor: '#E7F5F4',
-    borderColor: '#BFE3E0',
-    borderRadius: 8,
+    backgroundColor: BRAND_COLORS.sageTint,
+    borderColor: BRAND_COLORS.sage,
+    borderRadius: 14,
     borderWidth: 1,
     gap: 12,
-    padding: 14
+    padding: 15
   },
   feedbackStatus: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: '600',
     lineHeight: 20
   },
   feedbackText: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 14,
     lineHeight: 20
   },
   feedbackTitle: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 17,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   header: {
     gap: 6
@@ -167,20 +178,22 @@ const styles = StyleSheet.create({
   infoCard: {
     backgroundColor: SURFACE_COLORS.card,
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 8,
+    borderRadius: 14,
     borderWidth: 1,
     gap: 7,
-    padding: 14
+    padding: 15
   },
   summary: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 15,
     lineHeight: 21
   },
   title: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 28,
-    fontWeight: '700',
-    letterSpacing: 0
+    fontWeight: '600',
+    letterSpacing: -0.3
   }
 });

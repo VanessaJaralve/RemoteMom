@@ -12,9 +12,11 @@ execSync('npx expo export --platform web --output-dir landing/app', {
   stdio: 'inherit'
 });
 
+// Brand Guide v1.0 secondary monogram tile: Forest Green (#173D32) with Warm Cream (#F6EBDD)
 const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#1F2D50"/>
-  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="290" font-weight="800">R</text>
+  <rect width="512" height="512" rx="112" fill="#173D32"/>
+  <rect x="34" y="34" width="444" height="444" rx="84" fill="none" stroke="#A9C0A8" stroke-opacity="0.45" stroke-width="6"/>
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#F6EBDD" font-family="'Josefin Sans', Arial, sans-serif" font-size="214" font-weight="600" letter-spacing="10">RM</text>
 </svg>
 `;
 
@@ -28,8 +30,8 @@ const manifest = {
   start_url: '/app/',
   scope: '/app/',
   display: 'standalone',
-  background_color: '#F7F4EF',
-  theme_color: '#1F2D50',
+  background_color: '#F6EBDD',
+  theme_color: '#173D32',
   icons: [
     {
       src: '/app/icon.svg',
@@ -50,12 +52,43 @@ html = html.replace(/(src|href)="\/_expo\//g, '$1="/app/_expo/');
 html = html.replace(/(src|href)="\/assets\//g, '$1="/app/assets/');
 html = html.replace(/<title>.*?<\/title>/, '<title>RemoteMom — Daily Command Center</title>');
 
+const brandFontsStyle = `<style id="remotemom-brand-guide">
+      @font-face {
+        font-family: 'Allura';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url('/launchpad/assets/Allura.ttf') format('truetype');
+      }
+      @font-face {
+        font-family: 'Josefin Sans';
+        font-style: normal;
+        font-weight: 100 700;
+        font-display: swap;
+        src: url('/launchpad/assets/JosefinSans.ttf') format('truetype');
+      }
+      @font-face {
+        font-family: 'Source Sans 3';
+        font-style: normal;
+        font-weight: 200 900;
+        font-display: swap;
+        src: url('/launchpad/assets/SourceSans3.ttf') format('truetype');
+      }
+      html, body {
+        background-color: #F6EBDD;
+        color: #17221D;
+        font-family: 'Source Sans 3', Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+    </style>`;
+
 const pwaTags = [
+  '<meta name="theme-color" content="#173D32" />',
   '<link rel="manifest" href="/app/manifest.json" />',
   '<link rel="icon" href="/app/icon.svg" type="image/svg+xml" />',
   '<meta name="apple-mobile-web-app-capable" content="yes" />',
   '<meta name="apple-mobile-web-app-status-bar-style" content="default" />',
-  '<meta name="apple-mobile-web-app-title" content="RemoteMom" />'
+  '<meta name="apple-mobile-web-app-title" content="RemoteMom" />',
+  brandFontsStyle
 ].join('\n    ');
 
 if (!html.includes('rel="manifest"')) {

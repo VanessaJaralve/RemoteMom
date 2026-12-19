@@ -9,7 +9,12 @@ import {
 } from 'react-native';
 
 import { EmptyState } from '../components/EmptyState';
-import { LIFE_AREA_COLORS, SURFACE_COLORS } from '../constants/colors';
+import {
+  BRAND_COLORS,
+  BRAND_FONTS,
+  LIFE_AREA_COLORS,
+  SURFACE_COLORS
+} from '../constants/colors';
 import type { Task, TaskLifeArea } from '../models/Task';
 import { useAppState } from '../state/AppState';
 import { getLocalDateKey } from '../utils/dateTime';
@@ -140,7 +145,11 @@ export function TodosScreen() {
                 <Text
                   style={[
                     styles.lifeAreaButtonText,
-                    { color: isSelected ? '#FFFFFF' : TASK_LIFE_AREA_COLORS[lifeArea] }
+                    {
+                      color: isSelected
+                        ? BRAND_COLORS.cream
+                        : TASK_LIFE_AREA_COLORS[lifeArea]
+                    }
                   ]}
                 >
                   {TASK_LIFE_AREA_LABELS[lifeArea]}
@@ -380,44 +389,46 @@ export function TodosScreen() {
 const styles = StyleSheet.create({
   addButton: {
     alignItems: 'center',
-    backgroundColor: LIFE_AREA_COLORS.work,
-    borderRadius: 6,
+    backgroundColor: BRAND_COLORS.forest,
+    borderRadius: 999,
     minHeight: 44,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     paddingVertical: 12,
     justifyContent: 'center'
   },
   addButtonText: {
-    color: '#FFFFFF',
+    color: BRAND_COLORS.cream,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 16,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   cancelButton: {
     alignItems: 'center',
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 6,
+    borderRadius: 999,
     borderWidth: 1,
     minHeight: 44,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     paddingVertical: 12,
     justifyContent: 'center'
   },
   cancelButtonText: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 16,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   checkbox: {
     alignItems: 'center',
     borderColor: SURFACE_COLORS.muted,
-    borderRadius: 4,
+    borderRadius: 6,
     borderWidth: 2,
     height: 26,
     justifyContent: 'center',
     width: 26
   },
   checkboxText: {
-    color: '#FFFFFF',
+    color: BRAND_COLORS.cream,
     fontSize: 16,
     fontWeight: '800',
     lineHeight: 18
@@ -433,13 +444,14 @@ const styles = StyleSheet.create({
   },
   doneText: {
     color: LIFE_AREA_COLORS.health,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 13,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   deleteButton: {
     alignItems: 'center',
-    borderColor: '#B42318',
-    borderRadius: 6,
+    borderColor: BRAND_COLORS.rust,
+    borderRadius: 999,
     borderWidth: 1,
     flex: 1,
     minHeight: 44,
@@ -448,34 +460,37 @@ const styles = StyleSheet.create({
     paddingVertical: 10
   },
   deleteButtonText: {
-    color: '#B42318',
+    color: BRAND_COLORS.rust,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 13,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   eyebrow: {
-    color: LIFE_AREA_COLORS.work,
-    fontSize: 13,
-    fontWeight: '700',
-    letterSpacing: 0,
+    color: BRAND_COLORS.rust,
+    fontFamily: BRAND_FONTS.heading,
+    fontSize: 12,
+    fontWeight: '600',
+    letterSpacing: 2,
     textTransform: 'uppercase'
   },
   form: {
     backgroundColor: SURFACE_COLORS.card,
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 8,
+    borderRadius: 14,
     borderWidth: 1,
     gap: 12,
-    padding: 14
+    padding: 15
   },
   header: {
     gap: 6
   },
   input: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: SURFACE_COLORS.input,
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 6,
+    borderRadius: 10,
     borderWidth: 1,
     color: SURFACE_COLORS.text,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 16,
     paddingHorizontal: 12,
     paddingVertical: 12
@@ -486,16 +501,17 @@ const styles = StyleSheet.create({
     gap: 8
   },
   lifeAreaButton: {
-    borderRadius: 6,
+    borderRadius: 999,
     borderWidth: 1,
     justifyContent: 'center',
     minHeight: 44,
-    paddingHorizontal: 10,
+    paddingHorizontal: 12,
     paddingVertical: 8
   },
   lifeAreaButtonText: {
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 13,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   lifeAreaSelector: {
     flexDirection: 'row',
@@ -507,34 +523,36 @@ const styles = StyleSheet.create({
   },
   presetButton: {
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: SURFACE_COLORS.input,
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 6,
+    borderRadius: 999,
     borderWidth: 1,
     justifyContent: 'center',
     minHeight: 44,
-    paddingHorizontal: 12,
+    paddingHorizontal: 14,
     paddingVertical: 9
   },
   presetButtonActive: {
-    backgroundColor: LIFE_AREA_COLORS.work,
-    borderColor: LIFE_AREA_COLORS.work
+    backgroundColor: BRAND_COLORS.forest,
+    borderColor: BRAND_COLORS.forest
   },
   presetButtonText: {
     color: SURFACE_COLORS.text,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 13,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   presetButtonTextActive: {
-    color: '#FFFFFF'
+    color: BRAND_COLORS.cream
   },
   presetGroup: {
     gap: 8
   },
   presetLabel: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 13,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   presetRow: {
     flexDirection: 'row',
@@ -543,8 +561,8 @@ const styles = StyleSheet.create({
   },
   secondaryButton: {
     alignItems: 'center',
-    borderColor: SURFACE_COLORS.muted,
-    borderRadius: 6,
+    borderColor: BRAND_COLORS.forest,
+    borderRadius: 999,
     borderWidth: 1,
     flex: 1,
     minHeight: 44,
@@ -553,17 +571,20 @@ const styles = StyleSheet.create({
     paddingVertical: 10
   },
   secondaryButtonText: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 13,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   reminderText: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 13,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   summary: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 15
   },
   taskBody: {
@@ -573,13 +594,14 @@ const styles = StyleSheet.create({
   taskCard: {
     backgroundColor: SURFACE_COLORS.card,
     borderColor: SURFACE_COLORS.border,
-    borderRadius: 8,
+    borderRadius: 14,
     borderWidth: 1,
     gap: 12,
-    padding: 12
+    padding: 13
   },
   taskDueDate: {
     color: SURFACE_COLORS.muted,
+    fontFamily: BRAND_FONTS.body,
     fontSize: 13
   },
   taskMainRow: {
@@ -589,17 +611,18 @@ const styles = StyleSheet.create({
   },
   assigneeTag: {
     alignSelf: 'flex-start',
-    backgroundColor: '#E7F5F4',
-    borderColor: '#A8DAD8',
-    borderRadius: 5,
+    backgroundColor: BRAND_COLORS.sageTint,
+    borderColor: BRAND_COLORS.sageBorder,
+    borderRadius: 999,
     borderWidth: 1,
-    paddingHorizontal: 8,
+    paddingHorizontal: 9,
     paddingVertical: 3
   },
   assigneeTagText: {
-    color: '#0F6F76',
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 11,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   taskTagRow: {
     flexDirection: 'row',
@@ -608,30 +631,33 @@ const styles = StyleSheet.create({
   },
   taskTag: {
     alignSelf: 'flex-start',
-    borderRadius: 5,
-    paddingHorizontal: 8,
+    borderRadius: 999,
+    paddingHorizontal: 10,
     paddingVertical: 3
   },
   taskTagText: {
-    color: '#FFFFFF',
+    color: BRAND_COLORS.cream,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 11,
-    fontWeight: '700',
-    letterSpacing: 0,
+    fontWeight: '600',
+    letterSpacing: 0.5,
     textTransform: 'uppercase'
   },
   taskTitle: {
     color: SURFACE_COLORS.text,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 16,
-    fontWeight: '700'
+    fontWeight: '600'
   },
   taskTitleDone: {
     color: SURFACE_COLORS.muted,
     textDecorationLine: 'line-through'
   },
   title: {
-    color: SURFACE_COLORS.text,
+    color: BRAND_COLORS.forest,
+    fontFamily: BRAND_FONTS.heading,
     fontSize: 28,
-    fontWeight: '700',
-    letterSpacing: 0
+    fontWeight: '600',
+    letterSpacing: -0.3
   }
 });

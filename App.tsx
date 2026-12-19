@@ -3,7 +3,12 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 
-import { LIFE_AREA_COLORS, SURFACE_COLORS } from './src/constants/colors';
+import {
+  BRAND_COLORS,
+  BRAND_FONTS,
+  LIFE_AREA_COLORS,
+  SURFACE_COLORS
+} from './src/constants/colors';
 import { GroceryScreen } from './src/screens/GroceryScreen';
 import { HealthScreen } from './src/screens/HealthScreen';
 import { KidScreen } from './src/screens/KidScreen';
@@ -53,14 +58,23 @@ export default function App() {
               initialRouteName="Today"
               screenOptions={({ route }) => ({
                 headerStyle: {
-                  backgroundColor: SURFACE_COLORS.card
+                  backgroundColor: SURFACE_COLORS.card,
+                  borderBottomColor: SURFACE_COLORS.border,
+                  borderBottomWidth: 1
                 },
                 headerTitleStyle: {
-                  color: SURFACE_COLORS.text,
-                  fontWeight: '700'
+                  color: BRAND_COLORS.forest,
+                  fontFamily: BRAND_FONTS.heading,
+                  fontSize: 19,
+                  fontWeight: '600'
                 },
                 tabBarActiveTintColor: TAB_COLORS[route.name],
                 tabBarInactiveTintColor: SURFACE_COLORS.muted,
+                tabBarLabelStyle: {
+                  fontFamily: BRAND_FONTS.heading,
+                  fontSize: 11,
+                  fontWeight: '600'
+                },
                 tabBarStyle: {
                   backgroundColor: SURFACE_COLORS.card,
                   borderTopColor: SURFACE_COLORS.border
@@ -69,7 +83,12 @@ export default function App() {
                   <Text
                     accessibilityElementsHidden
                     importantForAccessibility="no"
-                    style={{ color, fontSize: 16, fontWeight: '700' }}
+                    style={{
+                      color,
+                      fontFamily: BRAND_FONTS.heading,
+                      fontSize: 15,
+                      fontWeight: '700'
+                    }}
                   >
                     {TAB_ICON_LABELS[route.name]}
                   </Text>
@@ -95,7 +114,7 @@ const styles = StyleSheet.create({
     flex: 1
   },
   webOuter: {
-    backgroundColor: '#EFECE6',
+    backgroundColor: '#ECE0D0',
     flex: 1,
     alignItems: 'center'
   },
