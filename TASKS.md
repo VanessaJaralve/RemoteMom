@@ -37,9 +37,9 @@
 - [x] Update live landing page (`landing/index.html`) to match 1-Tap Brain Dump, Multi-Child (2+ kids), and Founding Family ($29/yr) waitlist positioning
 - [x] Export RemoteMom as a live mobile Web App / PWA at `/app/` (`landing/app/`) linked from the landing page ($0 hosting on Vercel)
 - [x] Publish Founding Family ($29/yr) Payhip checkout (`https://payhip.com/b/1r48K`) with branded Welcome Guide PDF and wire into `landing/index.html`
-- [ ] Post the demo clip on Instagram Reels / TikTok / Facebook mom groups linking to `https://remote-mom.vercel.app/`
-- [ ] Follow up with validation respondents who marked `yes` / `maybe` for interviews
-- [ ] Confirm target launch price (**$4.99/mo** or **$39/yr** household plan)
+- [x] Post the demo clip on Instagram Reels / TikTok / Facebook mom groups linking to `https://remote-mom.vercel.app/` (Brain Dump Reel live on IG `@vdjaralve` + `@theremotemomslaunchpad` & FB; 4-slide Brand Guide carousel live on IG & FB; 3 Brand Guide Stories scheduled for Dec 27 9 AM)
+- [x] Follow up with validation & waitlist leads (7 personalized launch emails + 7 gentle follow-up check-in emails sent; warm tester replies coming in)
+- [x] Confirm target launch price (**$4.99/mo** or **$39/yr** household plan, with **$29/yr** Founding Family pass live at `https://payhip.com/b/1r48K`)
 
 ---
 
@@ -77,3 +77,4 @@
 | 2026-12-19 | Aligned the shared React Native mobile app and Expo Web PWA (`/app/`) to the official RemoteMoms Launchpad Brand Guide v1.0 (`src/constants/colors.ts`, `App.tsx`, `app.json`, `scripts/build-web-app.js`, all 6 screens, and `BrainDumpModal`; rebuilt `landing/app/` with local `Allura`, `Josefin Sans`, and `Source Sans 3` fonts, Forest Green/Warm Cream `RM` PWA icon, and verified all 6 tabs + `360px` mobile view + 459 Jest tests). |
 | 2026-12-19 | Refreshed `landing/remotemom-dashboard-mockup.png` and all 4 `landing/screens/*.png` thumbnails from the live Brand Guide v1.0 app (plus `?tab=` web deep-linking in `App.tsx`) and added `marketing/brand-guide-followup-launch-kit.md` with ready-to-post Brand Guide carousel, Story poll, bio/pinned comment, and 48-hour follow-up copy. |
 | 2026-12-20 | Replaced the Our Story founder photo (`landing/screens/founder-vanessa.jpg`) with Vanessa's new portrait and added `HANDOFF.md` so work can continue in a new Gemini or Claude conversation. |
+| 2026-12-26 | Closed out **Phase 2**: refreshed Payhip (`1r48K`) cover + Brand Guide Welcome PDF (`349KB`), generated 7 Brand Guide social PNGs (`marketing/social-assets/`), published 4-slide Brand Guide carousel live on Instagram (`@vdjaralve` + `@theremotemomslaunchpad`) and Facebook (`Vanessa Dayanan Jaralve`), scheduled 3 Brand Guide Stories for Dec 27 9 AM on Launchpad FB/IG (+ Drive folder & Calendar reminder for personal IG/FB), sent 7 follow-up emails (first warm reply received!), and saved `docs/RemoteMom-Product-Roadmap-2026.pdf` to Google Drive. |
