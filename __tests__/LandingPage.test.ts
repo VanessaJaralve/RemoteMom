@@ -258,14 +258,14 @@ describe('RemoteMom landing page', () => {
     expect(launchpadHtml).toContain(
       'Educational guides do not guarantee employment, income, or flexible hours.'
     );
-    expect(launchpadHtml).toContain('25% off through December 20, 2026');
+    expect(launchpadHtml).not.toContain('25% off through December 20, 2026');
 
     expect(downloadHtml).toContain('id="etsy-guides"');
     expect(downloadHtml).toContain(`href="${shopUrl}"`);
     expect(downloadHtml).toContain(`href="${book1Url}"`);
     expect(downloadHtml).toContain(`href="${book2Url}"`);
     expect(downloadHtml).toContain('Your Starter Kit stands on its own.');
-    expect(downloadHtml).toContain('25% off through December 20, 2026');
+    expect(downloadHtml).not.toContain('25% off through December 20, 2026');
 
     expect(designCss).toContain('.guides-grid');
     expect(designCss).toContain('.guides-shop');
