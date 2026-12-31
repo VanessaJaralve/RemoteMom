@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Step-by-step How-To Guide: How to build a simple, honest Virtual Assistant portfolio with zero past clients using 3 weekend practice samples."
+    />
+    <meta property="og:title" content="How to Build a Simple VA Portfolio With Zero Past Clients | RemoteMom’s Launchpad" />
+    <meta
+      property="og:description"
+      content="Create 3 realistic, honest practice samples in one weekend—an inbox guide, a task tracker or SOP, and a niche deliverable."
+    />
+    <meta property="og:image" content="https://remote-mom.vercel.app/launchpad-hero.png" />
+    <title>How to Build a Simple VA Portfolio With Zero Past Clients | RemoteMom’s Launchpad</title>
+    <link rel="stylesheet" href="../../design.css" />
+    <link rel="stylesheet" href="../guides.css" />
+  </head>
+  <body>
+    <a class="skip" href="#howto-main">Skip to content</a>
+    <header>
+      <a class="brand" href="../../">RemoteMom’s<span>LAUNCHPAD</span></a>
+      <nav aria-label="Guide navigation">
+        <a href="../">All How-To Guides</a>
+        <a href="../../va-roadmap/">36-Topic Roadmap</a>
+        <a href="../../#ai-freebies">Free AI Tools</a>
+        <a class="nav-cta" href="../../#starter-kit">Free Starter Kit ↗</a>
+      </nav>
+    </header>
+
+    <main id="howto-main" class="howto-main article-shell">
+      <a class="breadcrumb" href="../">← All VA How-To Guides</a>
+
+      <article class="howto-article">
+        <div class="howto-article-head">
+          <div class="howto-article-meta">
+            <span>Guide 03 · Pillar 03: Resume &amp; Portfolio</span>
+            <span>5 min read</span>
+            <span>Weekend Project</span>
+          </div>
+          <h1>How to Build a Simple VA Portfolio With Zero Past Clients</h1>
+          <p class="howto-summary">
+            Stuck in the “no experience without clients, no clients without experience” loop? You never need to fake past clients. You can build 3 honest, clearly labeled practice samples in a single weekend that prove how you think and work.
+          </p>
+        </div>
+
+        <div class="howto-steps">
+          <div class="howto-step">
+            <h2>Step 1: Build 3 realistic mock samples (label them honestly as “Sample”)</h2>
+            <ul>
+              <li><strong>Sample 1 — Inbox &amp; Calendar Triage System:</strong> A 1-page Google Doc or Canva PDF showing your folder structure (Action Today, Waiting, Read Later), response priority rules, and a sample weekly schedule with buffers.</li>
+              <li><strong>Sample 2 — Clean SOP or Tracker:</strong> A Google Sheet client task tracker or Notion onboarding checklist for a fictional small business.</li>
+              <li><strong>Sample 3 — Role-Specific Deliverable:</strong> Match your chosen niche—e.g., 5 customer support email templates, a 1-week social media content calendar, or a clean travel itinerary.</li>
+            </ul>
+          </div>
+          <div class="howto-step">
+            <h2>Step 2: Write a 3-line story for each sample</h2>
+            <p>Use the honest evidence formula: <strong>The Problem</strong> (what a busy founder struggles with) → <strong>What I Built</strong> (the exact system/template) → <strong>Tools Used</strong> (e.g., Gmail, Google Sheets, Notion).</p>
+          </div>
+          <div class="howto-step">
+            <h2>Step 3: Put everything behind one clean, fast link</h2>
+            <p>Avoid sending five loose attachments or a messy Google Drive folder with broken permissions. Publish a clean, single-page online portfolio (free on Vercel, Canva Sites, or Notion) that includes your short bio, 2–3 core services, your 3 samples, timezone/availability, and contact email.</p>
+          </div>
+          <div class="howto-step">
+            <h2>Step 4: Explain any career break calmly in one sentence</h2>
+            <p>You never owe private family details on a resume or portfolio. Keep it brief, confident, and focused on your readiness today.</p>
+          </div>
+        </div>
+
+        <div class="script-box">
+          <strong>Calm career-break line (copy &amp; adapt)</strong>
+          “Following a planned career break for family responsibilities, I’m returning to remote operations and administrative support—bringing 6+ years of prior coordination experience and up-to-date workflows in Google Workspace, Notion, and Slack.”
+        </div>
+
+        <div class="howto-box sage">
+          <strong class="box-label">Free AI tools to speed this up</strong>
+          Use our free <a href="../../#ai-freebies"><strong>Career-Break Resume Builder</strong></a> to draft honest resume bullets, and our free <a href="../../#ai-freebies"><strong>Vercel Portfolio Builder</strong></a> to publish your own fast portfolio URL for free.
+        </div>
+
+        <div class="howto-footer">
+          <a class="button" href="../../#ai-freebies">Explore Free AI Portfolio &amp; Resume Tools ↗</a>
+          <button type="button" class="copy-guide-btn" id="copy-page-link">Copy guide link</button>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+        <p class="howto-disclaimer">Always label practice samples honestly and never share confidential data from past employers.</p>
+      </article>
+
+      <nav class="guide-pager" aria-label="Guide navigation">
+        <a href="../pick-niche-free-tech-stack/">← Prev: Guide 02 — Pick Your VA Niche</a>
+        <a href="../spot-va-scams-60-seconds/">Next: Guide 04 — Spot VA Scams in 60 Seconds →</a>
+      </nav>
+    </main>
+
+    <footer>
+      <a class="brand" href="../../">RemoteMom’s<span>LAUNCHPAD</span></a>
+      <p>Remote work that fits real life.</p>
+      <p>Educational resources. Your decisions, your pace.</p>
+      <p><a href="../../">Launchpad Home</a> · <a href="../">VA How-To Guides</a> · <a href="../../va-roadmap/">36-Topic Roadmap</a> · <a href="../../blog/">Blog</a></p>
+    </footer>
+
+    <script>
+      (function () {
+        var btn = document.getElementById('copy-page-link');
+        var status = document.getElementById('copy-status');
+        if (btn) {
+          btn.addEventListener('click', function () {
+            var url = window.location.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url).then(function () {
+                if (status) status.textContent = 'Guide link copied!';
+              });
+            } else if (status) {
+              status.textContent = url;
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

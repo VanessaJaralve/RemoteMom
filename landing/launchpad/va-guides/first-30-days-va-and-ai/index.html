@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Step-by-step How-To Guide: How to thrive in your first 30 days as a new Virtual Assistant with weekly updates, SOPs, non-linear time blocking, and safe free AI workflows."
+    />
+    <meta property="og:title" content="How to Thrive in Your First 30 Days as a New VA (With Ethical AI) | RemoteMom’s Launchpad" />
+    <meta
+      property="og:description"
+      content="Build trust fast with weekly status updates, documented SOPs, sustainable boundaries, and safe ways to use free AI tools."
+    />
+    <meta property="og:image" content="https://remote-mom.vercel.app/launchpad-hero.png" />
+    <title>How to Thrive in Your First 30 Days as a New VA (With Ethical AI) | RemoteMom’s Launchpad</title>
+    <link rel="stylesheet" href="../../design.css" />
+    <link rel="stylesheet" href="../guides.css" />
+  </head>
+  <body>
+    <a class="skip" href="#howto-main">Skip to content</a>
+    <header>
+      <a class="brand" href="../../">RemoteMom’s<span>LAUNCHPAD</span></a>
+      <nav aria-label="Guide navigation">
+        <a href="../">All How-To Guides</a>
+        <a href="../../va-roadmap/">36-Topic Roadmap</a>
+        <a href="../../#ai-freebies">Free AI Tools</a>
+        <a class="nav-cta" href="../../#starter-kit">Free Starter Kit ↗</a>
+      </nav>
+    </header>
+
+    <main id="howto-main" class="howto-main article-shell">
+      <a class="breadcrumb" href="../">← All VA How-To Guides</a>
+
+      <article class="howto-article">
+        <div class="howto-article-head">
+          <div class="howto-article-meta">
+            <span>Guide 06 · Pillar 06: Remote Life &amp; AI</span>
+            <span>5 min read</span>
+            <span>Retention Playbook</span>
+          </div>
+          <h1>How to Thrive in Your First 30 Days as a New VA (Plus Ethical Free AI Workflows)</h1>
+          <p class="howto-summary">
+            Landing your first client is exciting—and the first 30 days are where you build long-term trust without burning out. Pair steady communication habits with safe, ethical AI workflows to save hours every week.
+          </p>
+        </div>
+
+        <div class="howto-steps">
+          <div class="howto-step">
+            <h2>Step 1: Send a structured Friday wrap-up email every week</h2>
+            <p>Remote clients can’t see you at a desk, so clear written visibility builds instant confidence. Every Friday, send a 3-bullet update: <strong>1) Completed this week</strong>, <strong>2) In progress next week</strong>, and <strong>3) Anything waiting on your approval</strong>.</p>
+          </div>
+          <div class="howto-step">
+            <h2>Step 2: Document every recurring task into a simple SOP</h2>
+            <p>Whenever a client explains a task on Zoom or Loom, turn it into a short step-by-step checklist in Google Docs or Notion. It reduces mistakes and shows initiative.</p>
+          </div>
+          <div class="howto-step">
+            <h2>Step 3: Protect your real-life rhythm with non-linear time blocking</h2>
+            <p>Anchor family commitments first, protect 1–2 focused work blocks during your quietest hours, and leave a 3-line return note (Task / Last step finished / Next action) whenever you step away so interruptions don’t derail your day.</p>
+          </div>
+          <div class="howto-step">
+            <h2>Step 4: Use free AI tools ethically to save 5+ hours a week</h2>
+            <ul>
+              <li>Turn rough meeting transcripts or voice notes into clean bulleted action items.</li>
+              <li>Draft first-pass SOPs, checklists, and polite client email replies (then edit in your own voice).</li>
+              <li><strong>3 Golden AI Safety Rules:</strong> Never paste client passwords, banking details, or confidential personal data into public AI chats; always fact-check every output; and never claim AI-generated work as fake experience.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="howto-box sage">
+          <strong class="box-label">New to AI tools?</strong>
+          Read our <a href="../../ai-guide/"><strong>5-Minute Plain-English Beginner AI Guide ↗</strong></a> to learn how to use ChatGPT, Claude, or Gemini safely—zero coding required.
+        </div>
+
+        <div class="howto-footer">
+          <a class="button" href="../../ai-guide/">Read the 5-Minute Beginner AI Guide ↗</a>
+          <button type="button" class="copy-guide-btn" id="copy-page-link">Copy guide link</button>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+        <p class="howto-disclaimer">Always follow your client’s confidentiality policies and NDA terms before using any third-party tool.</p>
+      </article>
+
+      <nav class="guide-pager" aria-label="Guide navigation">
+        <a href="../loom-intro-and-va-pricing/">← Prev: Guide 05 — 90-Second Loom &amp; Pricing</a>
+        <a href="../">Back to All VA How-To Guides →</a>
+      </nav>
+    </main>
+
+    <footer>
+      <a class="brand" href="../../">RemoteMom’s<span>LAUNCHPAD</span></a>
+      <p>Remote work that fits real life.</p>
+      <p>Educational resources. Your decisions, your pace.</p>
+      <p><a href="../../">Launchpad Home</a> · <a href="../">VA How-To Guides</a> · <a href="../../va-roadmap/">36-Topic Roadmap</a> · <a href="../../blog/">Blog</a></p>
+    </footer>
+
+    <script>
+      (function () {
+        var btn = document.getElementById('copy-page-link');
+        var status = document.getElementById('copy-status');
+        if (btn) {
+          btn.addEventListener('click', function () {
+            var url = window.location.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url).then(function () {
+                if (status) status.textContent = 'Guide link copied!';
+              });
+            } else if (status) {
+              status.textContent = url;
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
