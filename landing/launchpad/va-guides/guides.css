@@ -38,8 +38,11 @@
 .howto-step{padding:20px 22px;border-left:3px solid #173d32;background:#fbf7f0;border-radius:0 6px 6px 0}
 .howto-step h2{font:21px/1.3 Josefin,sans-serif;margin:0 0 10px;color:#173d32}
 .howto-step p,.howto-step li{font-size:16.5px;line-height:1.65;margin:0 0 10px}
-.howto-step p:last-child,.howto-step ul:last-child{margin-bottom:0}
-.howto-step ul{padding-left:20px;margin:8px 0 0}
+.howto-step p:last-child,.howto-step ul:last-child,.howto-step ol:last-child,.howto-step .step-example:last-child,.howto-step .step-tip:last-child{margin-bottom:0}
+.howto-step ul,.howto-step ol{padding-left:22px;margin:8px 0 12px}
+.step-example{background:#fffdf8;border:1px solid #173d3220;border-radius:6px;padding:14px 16px;margin:12px 0;font-size:15.5px;line-height:1.6}
+.step-example strong.ex-label{display:block;font:11px/1.2 Josefin,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#173d32b8;margin-bottom:6px}
+.step-tip{background:#dbe5d766;border-radius:6px;padding:12px 15px;margin:12px 0 0;font-size:15px;line-height:1.58;color:#173d32e8}
 .script-box{background:#173d32;color:#fbf7f0;padding:22px 24px;border-radius:6px;margin:26px 0;font-size:16px;line-height:1.65}
 .script-box strong{display:block;font:11px/1.2 Josefin,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#f6ebdd;margin-bottom:8px;opacity:.92}
 .howto-footer{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:30px;padding-top:22px;border-top:1px solid #173d321a}
